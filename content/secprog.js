@@ -2,18 +2,18 @@
 // Draft until Kristen reviews. Tiers: Read (page opened), Relayed (search-result text, page not opened), Inferred
 // (general practice or arithmetic on invented figures). Every figure comes from math/numbers.js (N.sp).
 // Pages opened Nov 25: NIST CSF 2.0 (CSWP 29). Four pages needed approval while nobody was there, so their claims are
-// Relayed from search-result text until opened: CISA KEV, NIST SP 800-207, CISA phishing-resistant MFA, NIST SP 800-55v1.
+// CISA KEV, NIST SP 800-207, CISA phishing-resistant MFA and NIST SP 800-55v1 were Relayed until opened Nov 28 with Kristen's approval; now Read.
 'use strict';
 const { compute, flat, fill } = require('../math/numbers.js');
 const F = flat(compute()), t = x => fill(x, F);
 const SRC = {
   csf: ['NIST, The NIST Cybersecurity Framework (CSF) 2.0, CSWP 29 (February 26, 2024)', 'https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf', 'Read'],
   sec: ['SEC Division of Corporation Finance, Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure', 'https://www.sec.gov/corpfin/cybersecurity', 'Read'],
-  m55: ['NIST SP 800-55 Vol. 1, Measurement Guide for Information Security: Identifying and Selecting Measures (December 2024; search-result text)', 'https://csrc.nist.gov/pubs/sp/800/55/v1/final', 'Relayed'],
-  kev: ['CISA, Reducing the Significant Risk of Known Exploited Vulnerabilities (search-result text)', 'https://www.cisa.gov/known-exploited-vulnerabilities', 'Relayed'],
-  zt: ['NIST SP 800-207, Zero Trust Architecture (August 2020; search-result text)', 'https://csrc.nist.gov/pubs/sp/800/207/final', 'Relayed'],
-  mfa: ['CISA, Implementing Phishing-Resistant MFA (October 2022; search-result text)', 'https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf', 'Relayed'],
-  cisamfa: ['CISA, More than a Password (MFA page; search-result text)', 'https://www.cisa.gov/MFA', 'Relayed']
+  m55: ['NIST SP 800-55 Vol. 1, Measurement Guide for Information Security: Identifying and Selecting Measures (December 2024)', 'https://csrc.nist.gov/pubs/sp/800/55/v1/final', 'Read'],
+  kev: ['CISA, Reducing the Significant Risk of Known Exploited Vulnerabilities (KEV catalog page)', 'https://www.cisa.gov/known-exploited-vulnerabilities', 'Read'],
+  zt: ['NIST SP 800-207, Zero Trust Architecture (August 2020)', 'https://csrc.nist.gov/pubs/sp/800/207/final', 'Read'],
+  mfa: ['CISA, Implementing Phishing-Resistant MFA (October 2022)', 'https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf', 'Read'],
+  cisamfa: ['CISA, More than a Password (MFA page)', 'https://www.cisa.gov/MFA', 'Read']
 };
 const ALL = ['director', 'vp', 'c-level'];
 const lessons = [
@@ -33,22 +33,22 @@ const lessons = [
     sources: [SRC.csf, SRC.sec] },
   { id: 'sp-3', title: 'Security measures a board can use', levels: ALL,
     body: [
-      'NIST SP 800-55 Volume 1 (December 2024) gives guidance on developing information security measures to identify the adequacy of in-place security policies, procedures and controls, and on prioritizing and evaluating them. It supersedes Revision 1 from 2008 (Relayed, NIST, search-result text).',
+      'NIST SP 800-55 Volume 1 (December 2024) gives guidance on developing information security measures to identify the adequacy of in-place security policies, procedures and controls, and on prioritizing and evaluating them. It supersedes Revision 1 from 2008 (Read, NIST, opened Nov 28).',
       t('Report outcomes the board can judge against a target, not activity counts. Example (invented, a different company from sp-5): {{sp.kevMet}} of {{sp.kevDue}} known-exploited, internet-facing vulnerabilities fixed within the target time ({{sp.kevPct}}%) and {{sp.admPR}} of {{sp.adm}} administrator accounts on phishing-resistant MFA ({{sp.admPct}}%) say more about exposure than {{sp.trainPct}}% of staff completing training. (Inferred.)'),
       'Show each measure as a trend over at least four quarters, with its target and the risk it tracks. Keep the set small (five to seven), keep the definitions fixed, and say plainly when a number got worse and why. (Inferred.)'
     ],
     sources: [SRC.m55] },
   { id: 'sp-4', title: 'Vulnerability management and exceptions', levels: ['director', 'vp'],
     body: [
-      'CISA keeps the Known Exploited Vulnerabilities (KEV) catalog. Binding Operational Directive 22-01 requires federal civilian executive branch agencies to remediate catalog vulnerabilities within set timeframes; other organizations are not bound by it, but CISA strongly recommends that all organizations review the catalog and prioritize remediating the vulnerabilities on it (Relayed, CISA, search-result text).',
+      'CISA keeps the Known Exploited Vulnerabilities (KEV) catalog. Binding Operational Directive 22-01 requires federal civilian executive branch agencies to remediate catalog vulnerabilities within set timeframes; other organizations are not bound by it, but CISA strongly recommends that all organizations review the catalog and prioritize remediating the vulnerabilities on it (Read, CISA KEV page, opened Nov 28).',
       t('Example (invented): {{sp.open}} open findings, of which {{sp.kev}} ({{sp.kevShare}}%) are on the KEV list and {{sp.kevNet}} of those face the internet. Fix those {{sp.kevNet}} first, then the other KEV items, then the {{sp.crit}} critical findings by exposure. Severity scores alone would bury the {{sp.kev}} under hundreds of criticals nobody is exploiting. (Inferred.)'),
       'An exception is a risk acceptance: it needs a business owner with the authority to accept it, a compensating control, and an expiry date that someone checks. An exception that has quietly expired is an open finding with no plan. (Inferred.)'
     ],
     sources: [SRC.kev] },
   { id: 'sp-5', title: 'Identity, zero trust and phishing-resistant MFA', levels: ALL,
     body: [
-      'NIST SP 800-207 (August 2020) defines zero trust as granting no implicit trust to assets or user accounts based solely on their physical or network location or on asset ownership; authentication and authorization are discrete functions performed before a session to an enterprise resource is established (Relayed, NIST, search-result text).',
-      'CISA calls phishing-resistant MFA the most secure form of MFA and says FIDO/WebAuthn is the only widely available phishing-resistant method; other forms are vulnerable to phishing, push bombing, SS7 and SIM-swap attacks. Where phishing-resistant MFA cannot be used yet, CISA suggests number matching to block push bombardment, and it advises starting with high-value targets such as administrators (Relayed, CISA, search-result text).',
+      'NIST SP 800-207 (August 2020) defines zero trust as granting no implicit trust to assets or user accounts based solely on their physical or network location or on asset ownership; authentication and authorization are discrete functions performed before a session to an enterprise resource is established (Read, NIST, opened Nov 28).',
+      'CISA calls phishing-resistant MFA the most secure form of MFA and says FIDO/WebAuthn is the only widely available phishing-resistant method; other forms are vulnerable to phishing, push bombing, SS7 and SIM-swap attacks. Where phishing-resistant MFA cannot be used yet, CISA suggests number matching to block push bombardment, and it advises starting with high-value targets such as administrators (Read, CISA fact sheet of October 2022; number matching against push bombardment from CISA’s MFA page; both opened Nov 28).',
       t('Example (invented): of {{sp.mfaAdm}} administrator accounts, {{sp.mfaPR}} use phishing-resistant MFA, {{sp.mfaPush}} use push approval and {{sp.mfaNone}} have none: {{sp.mfaNot}} ({{sp.mfaNotPct}}%) to move, the {{sp.mfaNone}} with none first. (Inferred.)')
     ],
     sources: [SRC.zt, SRC.mfa, SRC.cisamfa] },

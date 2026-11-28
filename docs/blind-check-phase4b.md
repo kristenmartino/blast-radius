@@ -46,3 +46,10 @@ Confirmed on the page by the reviewer, still tagged Relayed because the author d
 
 - Read (opened Nov 25): NIST CSF 2.0 (Profiles, Tiers, Govern categories, GV.RR-01..04). SEC Corporation Finance page (Item 106) was read for Phase 4a.
 - Relayed (search-result text; the pages needed approval and were not opened): CISA KEV, NIST SP 800-207, CISA phishing-resistant MFA fact sheet and MFA page, NIST SP 800-55 Vol. 1.
+
+## Sources opened Nov 28 (Kristen approved opening the four Relayed sources)
+- NIST SP 800-55 Vol. 1 (December 2024): the abstract matches sp-3 (measures to identify the adequacy of in-place policies, procedures and controls; prioritizing and evaluating measures); it supersedes Rev. 1 of July 2008. Now Read.
+- CISA KEV catalog page: BOD 22-01 requires federal civilian executive branch agencies to remediate catalog vulnerabilities within prescribed timeframes; other organizations are not bound; CISA strongly recommends all organizations review the catalog and prioritize remediation. Matches sp-4. Now Read.
+- NIST SP 800-207 (August 2020): the no-implicit-trust and discrete authentication/authorization sentences match sp-5. Now Read.
+- CISA, Implementing Phishing-Resistant MFA (October 2022): most secure form of MFA; FIDO/WebAuthn the only widely available phishing-resistant authentication; other forms vulnerable to phishing, push bombing, SS7 and SIM swap; strongly urges administrators and other high-value targets to implement it. CISA MFA page: numbers-matching MFA to block mobile push bombardment. Together they match sp-5. Now Read.
+- No stem, option or key changed, so nothing was re-solved.
