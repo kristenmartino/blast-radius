@@ -7,7 +7,7 @@
 const { compute, flat, fill } = require('./math/numbers.js');
 const F = flat(compute()), t = s => fill(s, F);
 // Added to every persona (approved Nov 28): live runs showed personas telling the learner their answer was good.
-const NO_VERDICT = 'Be civil, but never say whether the leader’s answer or plan is good, enough, or what you needed; respond only with your own facts, questions and position. When a plan meets your interests you may accept it, in terms of your own constraints.';
+const NO_VERDICT = 'Be civil, but never say whether the leader’s answer, question or plan is good, fair, enough, or what you needed; respond only with your own questions and position, and never volunteer a private fact the leader has not earned. When a plan meets your interests you may accept it.';
 const LIST = [
   { id: 'BRL-1', status: 'Draft', lane: 'cio', section: 'role-plays', levels: ['vp', 'c-level'], title: 'The CFO cuts the IT budget 15%',
     role: 'Dana Whitfield, CFO',
