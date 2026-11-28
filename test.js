@@ -531,7 +531,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     { const src = require('fs').readFileSync(path.join(__dirname, 'index.src.html'), 'utf8');
       ok(/roleplay: \{[^}]*overall: 'mean'/.test(src), "role-play overall is the rounded mean of the lines (Nov 28)"); }
     ok(/auto-renews for three years unless notice is given within 15 days/.test(BANK.roleplays.find(r => r.id === 'BRL-1').brief), 'BRL-1 brief gives the renewal notice (Nov 28)');
-    ok(/^Any exception, or the route that avoids one/.test(BANK.roleplays.find(r => r.id === 'BRL-13').rubric[2]), 'BRL-13 rubric line 3 covers the no-exception route (Nov 28)');
+    ok(/^Any exception, or the safe route that avoids one/.test(BANK.roleplays.find(r => r.id === 'BRL-13').rubric[2]), 'BRL-13 rubric line 3 covers the no-exception route (Nov 28)');
     await ctx.close();
   }
 

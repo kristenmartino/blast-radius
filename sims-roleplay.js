@@ -7,7 +7,7 @@
 const { compute, flat, fill } = require('./math/numbers.js');
 const F = flat(compute()), t = s => fill(s, F);
 // Added to every persona (approved Nov 28): live runs showed personas telling the learner their answer was good.
-const NO_VERDICT = 'Be civil, but never say whether the leader’s answer or plan is good, enough, or what you needed; respond only with your own facts, questions and position.';
+const NO_VERDICT = 'Be civil, but never say whether the leader’s answer or plan is good, enough, or what you needed; respond only with your own facts, questions and position. When a plan meets your interests you may accept it, in terms of your own constraints.';
 const LIST = [
   { id: 'BRL-1', status: 'Draft', lane: 'cio', section: 'role-plays', levels: ['vp', 'c-level'], title: 'The CFO cuts the IT budget 15%',
     role: 'Dana Whitfield, CFO',
@@ -140,7 +140,7 @@ const LIST = [
     walkaway: 'He accepts a time-limited exception on test data with his name on it, or a quick MFA set-up for the pilot users, if the pilot can still start Monday.',
     opening: 'I need their team in the portal on Monday. No MFA, no single sign-on, just usernames. Can you make that happen?',
     goodOutcome: 'The pilot starts Monday on test data, MFA is on before real data goes in, and any exception has his name as owner, a compensating control and a two-week end date.',
-    rubric: ['Asks what the pilot needs before answering yes or no', 'Offers a safer route that still meets the date', 'Any exception, or the route that avoids one, has an owner, a control and an end date', 'Leaves with the decision recorded'],
+    rubric: ['Asks what the pilot needs before answering yes or no', 'Offers a safer route that still meets the date', 'Any exception, or the safe route that avoids one, names an owner and an end date, and any exception also names a compensating control', 'Leaves with the decision recorded'],
     lessons: [] },
   { id: 'BRL-14', status: 'Draft', lane: 'ciso', section: 'role-plays', levels: ['c-level'], title: 'The audit committee chair asks: are we secure?',
     role: 'Priya Nandakumar, chair of the audit committee',
