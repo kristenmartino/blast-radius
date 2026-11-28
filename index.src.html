@@ -117,7 +117,7 @@ __KIT_CSS__
   const craft = K.craft.create({ packets: BANK.craft, appKey: APP, keyStyle: 'slug', domain: 'technology leadership', factsSubject: 'business, systems, vendors or people', host });
   const sims = K.sims.create({ runs: BANK.runs, roleplays: BANK.roleplays, appKey: APP, runNoun: 'Simulation', rpHeading: 'Role-plays', host,
     // learner is one label for every role-play (study-kit v0.2.0 has no per-role-play label); each persona names who you are.
-    roleplay: { learner: 'technology leader', rules: ['guarded', 'noCoaching', 'noUnpromptedOffer'], scoring: ['outcomeAgreesWithScore', 'verifiedQuotes'] } });
+    roleplay: { learner: 'technology leader', rules: ['guarded', 'noCoaching', 'noUnpromptedOffer'], scoring: ['outcomeAgreesWithScore', 'verifiedQuotes'], overall: 'mean' } });
 
   const lvChips = ids => '<span class="lvchips">' + ids.map(id => '<span class="lvchip">' + esc((LEVELS.find(l => l.id === id) || {}).name || id) + '</span>').join('') + '</span>';
   function levelFilter() {
