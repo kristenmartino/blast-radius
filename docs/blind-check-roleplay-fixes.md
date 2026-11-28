@@ -13,5 +13,10 @@ Kristen approved items 1–5 of the role-play fix list on Nov 28 ("ok approve al
 - Item 3: OK with a change. The brief now gives the fact, so the line tests acting on it (raising the notice date with the CFO at the right moment), not discovering it; that is the intended change. Suggested rewording the persona's private fact, since the learner now holds it. **Not applied:** the private fact is that she has not been told, so there is nothing for her to reveal early; the scorer still credits the learner for raising it.
 - Item 4: OK with a change. "A control" is thin for a route with no exception; a scorer might mark a no-exception answer down for lacking a compensating control. Suggested tying the control to exceptions only. **Applied.**
 
+## Tightened after the live reruns (Kristen: "proceed as you recommend", Nov 28, 14:18 ET)
+Live reruns on 1795892556-e66d still showed praise for the learner's questions (all three BRL-9 runs) and one unearned fact offered in BRL-7. Item 1 now reads: "Be civil, but never say whether the leader's answer, question or plan is good, fair, enough, or what you needed; respond only with your own questions and position, and never volunteer a private fact the leader has not earned. When a plan meets your interests you may accept it." (commit 19e3fc6; live as 1795893563-5f8b.) Not sent back to the second model.
+
+Reruns on 1795893563-5f8b: BRL-7 no praise and no unearned fact (lines 3, 4, 4, 1, overall 3, not reached, the same path that scored that way on Nov 27). BRL-9 one "Fair question"; the one-feature fact came on the third question, after the CEO said she did not have the feature detail, which contradicts her private fact. One run each.
+
 ## Not checked here
 How live Claude behaves with the new persona line: settled by the live reruns recorded in `claude/blast-radius-status.md`.
