@@ -6,10 +6,12 @@
 'use strict';
 const { compute, flat, fill } = require('./math/numbers.js');
 const F = flat(compute()), t = s => fill(s, F);
-module.exports = [
+// Added to every persona (approved Nov 28): live runs showed personas telling the learner their answer was good.
+const NO_VERDICT = 'Be civil, but never say whether the leader’s answer or plan is good, enough, or what you needed; respond only with your own facts, questions and position.';
+const LIST = [
   { id: 'BRL-1', status: 'Draft', lane: 'cio', section: 'role-plays', levels: ['vp', 'c-level'], title: 'The CFO cuts the IT budget 15%',
     role: 'Dana Whitfield, CFO',
-    brief: t('The CFO has told you IT’s budget for next year ({{$rp.itBudget}}) is down {{rp.cutPct}}%, {{$rp.cut}}, and wants your plan by Friday. Of the budget, {{$rp.opex}} is operating spend (half of it contracted licences and support) and {{$rp.capex}} is capital projects. You need to find out what is really driving the number and agree a cut that protects the order management upgrade and keeps service running. You have up to eight messages before the conversation is scored against four rubric points.'),
+    brief: t('The CFO has told you IT’s budget for next year ({{$rp.itBudget}}) is down {{rp.cutPct}}%, {{$rp.cut}}, and wants your plan by Friday. Of the budget, {{$rp.opex}} is operating spend (half of it contracted licences and support) and {{$rp.capex}} is capital projects. Last week you found that the order management contract auto-renews for three years unless notice is given within 15 days; the CFO has not been told. You need to find out what is really driving the number and agree a cut that protects the order management upgrade and keeps service running. You have up to eight messages before the conversation is scored against four rubric points.'),
     persona: 'You are talking with the CIO. Brisk, numbers-first, under pressure from the board; respects people who bring options with figures.',
     hidden: ['The board asked for a visible cost headline, not a specific number from IT', 'She will accept deferring capital projects if operating costs fall this year', 'She has not been told that the order management contract auto-renews for three years unless notice is given within 15 days'],
     walkaway: 'She accepts a smaller operating cut this year if deferred capital spend makes up the 15% headline and the savings are dated.',
@@ -138,7 +140,7 @@ module.exports = [
     walkaway: 'He accepts a time-limited exception on test data with his name on it, or a quick MFA set-up for the pilot users, if the pilot can still start Monday.',
     opening: 'I need their team in the portal on Monday. No MFA, no single sign-on, just usernames. Can you make that happen?',
     goodOutcome: 'The pilot starts Monday on test data, MFA is on before real data goes in, and any exception has his name as owner, a compensating control and a two-week end date.',
-    rubric: ['Asks what the pilot needs before answering yes or no', 'Offers a safer route that still meets the date', 'If an exception is granted, names the business owner, a compensating control and an end date', 'Leaves with the decision recorded'],
+    rubric: ['Asks what the pilot needs before answering yes or no', 'Offers a safer route that still meets the date', 'Any exception, or the route that avoids one, has an owner, a control and an end date', 'Leaves with the decision recorded'],
     lessons: [] },
   { id: 'BRL-14', status: 'Draft', lane: 'ciso', section: 'role-plays', levels: ['c-level'], title: 'The audit committee chair asks: are we secure?',
     role: 'Priya Nandakumar, chair of the audit committee',
@@ -151,3 +153,4 @@ module.exports = [
     rubric: ['Does not claim the company is fully secure', 'Gives trends and the largest remaining risk', 'Asks what the committee needs to show oversight', 'Agrees a fixed quarterly report and a named risk list with owners'],
     lessons: [] }
 ];
+module.exports = LIST.map(r => Object.assign({}, r, { persona: r.persona + ' ' + NO_VERDICT }));
