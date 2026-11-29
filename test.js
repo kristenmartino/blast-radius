@@ -595,7 +595,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     }
     { const t = ['BR-19', 'BR-20', 'BR-21', 'BR-22', 'BR-23'].map(id => pk(id));
       ok(t.every(p => p.stages.length === 1 && p.status === 'Draft' && !/\{\{|NaN|undefined/.test(JSON.stringify(p.sections))), 'case interviews: one stage each, Draft, filled');
-      ok(t[0].stages[0].checklist[0] === 'Computes $5,300k found and $4,700k (31.33% of change) left', 'BR-19 checklist filled from the math module'); }
+      ok(t[0].stages[0].checklist[0] === 'Computes $5,300k found and $4,700k left: 31.33% of the change budget', 'BR-19 checklist filled from the math module'); }
     { const b17 = pk('BR-17'), t17 = JSON.stringify(b17.sections), b18 = pk('BR-18'), t18 = JSON.stringify(b18.sections);
       ok(b17.stages[0].checklist.indexOf('High tier: A-05, A-08, A-12, A-14, A-15') !== -1 && /Translation browser extension/.test(t17) && !/\{\{|NaN|undefined/.test(t17), 'BR-17 filled from data/br17.json and the math module');
       ok(b18.stages[2].checklist.indexOf('J-1, J-2, J-4 for $1,450k, $1,670k of value') !== -1 && /Route optimization/.test(t18) && /"Q4","92","95"/.test(t18) && !/\{\{|NaN|undefined/.test(t18), 'BR-18 filled from data/br18.json and the math module');

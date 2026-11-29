@@ -11,7 +11,7 @@ A case interview for a CTO role. The interviewer plays the CEO of Quillon Softwa
 ### What you know
 
 - The main service's objective is 99.95% availability over 30 days: a budget of {{cs.budgetMin}} minutes. Last month it was down {{cs.spentMin}} minutes, {{cs.overX}} times the budget.
-- The roadmap is {{cs.roadmapPct}}% committed for the next two quarters, including a contract with a launch date.
+- The roadmap is {{cs.roadmapPct}}% committed for the next two quarters, including a contract with a launch date. Teams finish about 30 roadmap items a quarter.
 
 ### Task
 
