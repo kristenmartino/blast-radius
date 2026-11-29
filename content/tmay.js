@@ -18,7 +18,7 @@ module.exports = {
     { n: 1, cue: 'Towers Watson', job: 'Open with data turned into business recommendations', stressed: false },
     { n: 2, cue: 'Greyhound', job: 'Show pricing and customer behaviour feeding business decisions', stressed: false },
     { n: 3, cue: 'IBM', job: 'Show you have built a customer-facing platform yourself', stressed: true },
-    { n: 4, cue: 'RealPage', job: 'Land the enterprise systems ownership: billing and order management, priorities, business and engineering teams', stressed: true },
+    { n: 4, cue: 'RealPage', job: 'Land your ownership of billing and order-to-cash, working across business and engineering teams', stressed: true },
     { n: 5, cue: 'Your own business', job: 'Bring it to now: deciding what to build, building it, and early user feedback', stressed: false }
   ].map((b, i) => Object.assign(b, { lo: TM.lo[i], hi: TM.hi[i] })),
   cut30: 'One sentence covering beats 1 and 2, then beat 4 in full, then one sentence of beat 5.',
