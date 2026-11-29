@@ -100,7 +100,7 @@ const checks = [
     stem: 'How do ADKAR and the ACMP process groups relate?',
     options: ['They are competing methods; a company has to pick only one', 'ADKAR is each person’s change; ACMP is running the change effort', 'ACMP replaced ADKAR when the 2nd Edition of the Standard came out', 'ADKAR applies only to software changes; ACMP applies to all others'],
     answer: 1, why: 'Prosci calls ADKAR a model for individual change; the ACMP process groups describe how the organization runs the change effort. They are used together.',
-    whyNot: { 0: 'They work at different levels and fit together.', 2: 'The Standard is methodology-neutral and replaces no model.', 3: 'ADKAR applies to any change people must make.' } },
+    whyNot: { 0: 'They work at different levels and fit together.', 2: 'They work at different levels; neither replaced the other.', 3: 'ADKAR applies to any change people must make.' } },
   { id: 'PC-09', lesson: 'pc-5', levels: ALL,
     stem: t('{{pc.issued}} licences issued, {{pc.active}} weekly users, {{pc.staff}} staff. What should the adoption report lead with?'),
     options: [t('{{pc.issued}} licences issued, as a sign of reach'), t('{{pc.activeIssuedPct}}% of licences in weekly use, {{pc.activeStaffPct}}% of staff'), 'The number of training courses completed so far', 'The survey score for satisfaction with the tool'],
