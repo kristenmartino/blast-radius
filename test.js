@@ -71,7 +71,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     await fit(page, tag + ' CISO lane');
     for (const h of ['#lesson-om-1', '#lesson-om-2', '#lesson-om-4', '#lesson-om-5', '#lesson-ec-1', '#lesson-ec-3', '#lesson-ec-5', '#prompts-cio', '#packet-br-1', '#packet-br-6', '#packet-br-7', '#stage-br-1-2', '#stage-br-6-1', '#stage-br-7-2', '#run-brn-1', '#run-brn-2', '#rp-brl-1', '#rp-brl-3',
       // Phase 2b: AI leadership lane
-      '#lesson-as-1', '#lesson-as-5', '#lesson-ec-6', '#prompts-ai-leadership', '#packet-br-8', '#packet-br-9', '#packet-br-10', '#packet-br-11', '#lesson-as-7', '#packet-br-17', '#packet-br-18', '#stage-br-17-2', '#stage-br-18-4', '#stage-br-8-2', '#stage-br-9-2', '#stage-br-10-2', '#stage-br-11-1', '#run-brn-3', '#run-brn-4', '#rp-brl-4', '#rp-brl-6',
+      '#lesson-as-1', '#lesson-as-5', '#lesson-ec-6', '#prompts-ai-leadership', '#packet-br-8', '#packet-br-9', '#packet-br-10', '#packet-br-11', '#lesson-as-7', '#packet-br-19', '#packet-br-20', '#stage-br-19-2', '#stage-br-20-4', '#stage-br-8-2', '#stage-br-9-2', '#stage-br-10-2', '#stage-br-11-1', '#run-brn-3', '#run-brn-4', '#rp-brl-4', '#rp-brl-6',
       // Phase 3a: data leadership lane
       '#lesson-dst-1', '#lesson-dst-6', '#lesson-dpv-1', '#lesson-dpv-6', '#lesson-ec-7', '#lesson-ec-8', '#prompts-data-leadership', '#packet-br-12', '#stage-br-12-1', '#stage-br-12-4', '#run-brn-5', '#rp-brl-7', '#rp-brl-8',
       // Phase 3b: CTO lane (every new screen)
@@ -81,7 +81,11 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
       '#lesson-rk-1', '#lesson-rk-2', '#lesson-rk-3', '#lesson-rk-4', '#lesson-rk-5', '#lesson-rk-6', '#run-brn-7', '#run-brn-8', '#run-brn-9',
       // Phase 4b: CISO lane (every new screen)
       '#lesson-sp-1', '#lesson-sp-2', '#lesson-sp-3', '#lesson-sp-4', '#lesson-sp-5', '#lesson-sp-6', '#prompts-ciso',
-      '#packet-br-15', '#packet-br-16', '#stage-br-15-1', '#stage-br-15-2', '#stage-br-15-3', '#stage-br-15-4', '#stage-br-16-1', '#stage-br-16-2', '#stage-br-16-3', '#stage-br-16-4', '#rp-brl-12', '#rp-brl-13', '#rp-brl-14']) {
+      '#packet-br-15', '#packet-br-16', '#stage-br-15-1', '#stage-br-15-2', '#stage-br-15-3', '#stage-br-15-4', '#stage-br-16-1', '#stage-br-16-2', '#stage-br-16-3', '#stage-br-16-4', '#rp-brl-12', '#rp-brl-13', '#rp-brl-14',
+      // Phase 5a: board, people and change, vendors, BR-17, BR-18, BRL-15..17 (every new screen)
+      '#lesson-bd-1', '#lesson-bd-2', '#lesson-bd-3', '#lesson-bd-4', '#lesson-bd-5', '#lesson-bd-6', '#lesson-pc-1', '#lesson-pc-2', '#lesson-pc-3', '#lesson-pc-4', '#lesson-pc-5', '#lesson-pc-6',
+      '#lesson-bv-1', '#lesson-bv-2', '#lesson-bv-3', '#lesson-bv-4', '#lesson-bv-5', '#lesson-bv-6', '#packet-br-17', '#packet-br-18', '#stage-br-17-1', '#stage-br-17-2', '#stage-br-17-3', '#stage-br-17-4',
+      '#stage-br-18-1', '#stage-br-18-2', '#stage-br-18-3', '#stage-br-18-4', '#rp-brl-15', '#rp-brl-16', '#rp-brl-17']) {
       await page.goto(URL + h); await page.waitForTimeout(150); await fit(page, tag + ' ' + h);
     }
     await page.goto(URL + '#lesson-om-3'); await page.waitForSelector('[data-act="check-pick"]');
@@ -122,7 +126,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     await act(page, 'lane', 'cio'); await page.waitForSelector('.secrow');
     ok(/#lane-cio$/.test(page.url()), 'opening CIO sets #lane-cio');
     ok(/C-level/.test(await page.locator('.playtop .meta').textContent()), 'lane header shows the level filter');
-    ok(await page.locator('.secrow').count() === 11 && /Operating model/.test(await page.locator('.secrow').first().textContent()), 'CIO lane lists its sections');
+    ok(await page.locator('.secrow').count() === 15 && /Operating model/.test(await page.locator('.secrow').first().textContent()), 'CIO lane lists its sections');
     await page.reload(); await page.waitForSelector('.secrow');
     ok(await page.locator('[data-act="level"][aria-pressed="true"]').count() === 1, 'level filter survives a reload');
     await act(page, 'home'); await page.waitForSelector('.lanebtn');
@@ -250,18 +254,18 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     const BANK = await page.evaluate(() => BANK);
     await act(page, 'lane', 'ai-leadership'); await page.waitForSelector('.secrow');
     ok(/#lane-ai-leadership$/.test(page.url()), 'opening AI leadership sets #lane-ai-leadership');
-    ok(await page.locator('.secrow').count() === 13 && await page.locator('.secrow .soon').count() === 0, 'AI lane lists 13 sections, all built');
+    ok(await page.locator('.secrow').count() === 17 && await page.locator('.secrow .soon').count() === 0, 'AI lane lists 17 sections, all built');
     const roles = await page.locator('.roles .pill').allTextContents();
     ok(roles.join('|') === 'Director of AI Enablement|AI Program Lead|AI Governance Lead|Head of AI Transformation|VP/SVP Enterprise AI|Head of AI|Chief AI Officer (CAIO)', 'AI lane shows its seven titles');
     const n = sel => page.locator(sel + ' .itemrow').count();
     ok(await n('#ai-leadership-strategy') === 7 && await n('#ai-leadership-operating-model') === 6 && await n('#ai-leadership-economics') === 8, 'AI lane: 7 strategy lessons (as-7, AA-9), shared operating model (6) and economics (8)');
     ok(await n('#ai-leadership-cost-sim') === 1 && await n('#ai-leadership-rollout-sim') === 1 && await n('#ai-leadership-intake-sim') === 1, 'AI lane: BRN-2 cross-listed, rollout and intake sims');
-    ok(await n('#ai-leadership-packets') === 5 && await n('#ai-leadership-first-90') === 1 && await n('#ai-leadership-role-plays') === 3 && await n('#ai-leadership-behavioral') === 1, 'AI lane: 5 packets (BR-17, BR-18 added), first 90 days, 3 role-plays, prompts');
+    ok(await n('#ai-leadership-packets') === 6 && await n('#ai-leadership-first-90') === 1 && await n('#ai-leadership-role-plays') === 5 && await n('#ai-leadership-behavioral') === 1, 'AI lane: 6 packets (BR-19, BR-20 added), first 90 days, 5 role-plays, prompts');
     ok(await page.locator('#ai-leadership-cost-sim a[href="#run-brn-2"]').count() === 1, 'BRN-2 listed in the AI lane under its own id');
     const links = await page.locator('#ai-leadership-links a.itemrow').evaluateAll(a => a.map(x => x.getAttribute('href')));
     ok(links.length === 13 && links.every(h => /^https:\/\/claude\.ai\/artifact\/(QYnRq1waW4tqzRKHHVBD7H|1kZMmGtxwBPidFEo3Uwfea)#[a-z0-9-]+$/.test(h)), 'links section: 13 links to Inspect & Adapt and Dry Run routes (' + links.length + ')');
     ok(['#deck-aigp', '#deck-aigov', '#deck-ab731', '#packet-cf-6', '#ai-c-en-01'].every(r => links.some(h => h.endsWith(r))), 'links include the AIGP, AI governance and AB-731 decks, CF-6 and AIPM-EN-01');
-    ok(await page.locator('#ai-leadership-strategy .cchip.draft').count() === 7 && await page.locator('#ai-leadership-packets .cchip.draft').count() === 5 && await page.locator('#ai-leadership-role-plays .cchip.draft').count() === 3, 'Phase 2b items labelled Draft');
+    ok(await page.locator('#ai-leadership-strategy .cchip.draft').count() === 7 && await page.locator('#ai-leadership-packets .cchip.draft').count() === 6 && await page.locator('#ai-leadership-role-plays .cchip.draft').count() === 5, 'Phase 2b and 5a items labelled Draft');
     ok(await page.locator('#ai-leadership-operating-model .cchip.draft').count() === 0, 'shared reviewed lessons stay unlabelled in the AI lane');
     // a shared lesson opened from the AI lane returns to the AI lane; from the CIO lane, to the CIO lane
     await page.locator('#ai-leadership-economics a[href="#lesson-ec-6"]').click(); await page.waitForSelector('[data-act="check-pick"]');
@@ -298,8 +302,8 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     ok(pk('BR-8').stages[1].checklist.indexOf('Top five: R-003, R-020, R-006, R-018, R-010') !== -1, 'BR-8 top five filled from the math module');
     ok(pk('BR-9').stages[1].checklist.indexOf('Measured capacity $4,305,600 a year') !== -1, 'BR-9 measured case filled');
     ok(pk('BR-10').stages[1].checklist.indexOf('Total $894,000, $298 a person') !== -1, 'BR-10 full cost filled');
-    ok(pk('BR-17').stages[1].checklist.indexOf('221 workshops (151 office, 70 frontline)') !== -1 && pk('BR-17').stages[1].checklist.indexOf('Champion time $45,625') !== -1 && pk('BR-17').stages[1].checklist.indexOf('Busiest champions run 4 workshops, 16 hours') !== -1, 'BR-17 workshops, hours and cost filled');
-    ok(pk('BR-18').stages[1].checklist.indexOf('560 hours in all, $11,520 of staff time') !== -1 && pk('BR-18').stages[3].checklist.indexOf('255 hours, $15,300') !== -1, 'BR-18 hours and costs filled');
+    ok(pk('BR-19').stages[1].checklist.indexOf('221 workshops (151 office, 70 frontline)') !== -1 && pk('BR-19').stages[1].checklist.indexOf('Champion time $45,625') !== -1 && pk('BR-19').stages[1].checklist.indexOf('Busiest champions run 4 workshops, 16 hours') !== -1, 'BR-19 workshops, hours and cost filled');
+    ok(pk('BR-20').stages[1].checklist.indexOf('560 hours in all, $11,520 of staff time') !== -1 && pk('BR-20').stages[3].checklist.indexOf('255 hours, $15,300') !== -1, 'BR-20 hours and costs filled');
     { const a7 = BANK.modules[2].lessons.find(l => l.id === 'as-7'); ok(a7 && a7.sources.length === 5 && a7.sources.every(x => x[2] === 'Read') && BANK.modules[2].checks.filter(c => c.lesson === 'as-7').length === 2, 'as-7 has five Read sources and two checks'); }
     ok(pk('BR-11').stages[1].checklist.indexOf('Home underwriting notice is due in 10 days') !== -1 && JSON.stringify(pk('BR-11').sections).indexOf('Quarrel Labs') !== -1, 'BR-11 notice date and tables filled');
     await page.goto(URL + '#stage-br-8-2'); await page.waitForSelector('#craft-text');
@@ -335,11 +339,11 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
       await page.goto(URL + '#rp-' + id); await page.waitForSelector('.fbblock');
       ok(/opens with/.test(await page.locator('main').textContent()), 'role-play ' + id + ' shows the opening line without Claude');
     }
-    ok(BANK.roleplays.length === 14, 'fourteen role-plays');
+    ok(BANK.roleplays.length === 17, 'seventeen role-plays (Phase 5a adds BRL-15..17)');
     await page.goto(URL + '#lane-data-leadership'); await page.waitForSelector('.secrow');
     { const n = sel => page.locator(sel + ' .itemrow').count();
       ok(await n('#data-leadership-data-strategy') === 6 && await n('#data-leadership-data-products') === 6 && await n('#data-leadership-operating-model') === 6 && await n('#data-leadership-economics') === 8, 'data lane: 6 + 6 module lessons, shared operating model (6) and economics (8)');
-      ok(await n('#data-leadership-platform-sim') === 1 && await n('#data-leadership-first-90') === 1 && await n('#data-leadership-role-plays') === 2 && await n('#data-leadership-behavioral') === 1, 'data lane: BRN-5, BR-12, 2 role-plays, prompts');
+      ok(await n('#data-leadership-platform-sim') === 1 && await n('#data-leadership-first-90') === 1 && await n('#data-leadership-role-plays') === 3 && await n('#data-leadership-behavioral') === 1, 'data lane: BRN-5, BR-12, 3 role-plays, prompts');
       ok(/OK which two beats/.test(await page.locator('#data-leadership-tmay').textContent()) && await n('#data-leadership-tmay') === 0, 'data lane TMAY held back');
       const dl = await page.locator('#data-leadership-links a.itemrow').evaluateAll(a => a.map(x => x.getAttribute('href')));
       ok(dl.length === 28 && ['#deck-cdmpdmf', '#cards-cdmpdmf', '#learn-cdmpdmf-13', '#deck-dp600', '#dp-c-06', '#de-c-07', '#mc-01', '#metrics'].every(r => dl.some(h => h.endsWith(r))), 'data lane links (' + dl.length + ')');
@@ -382,7 +386,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     }
     await page.goto(URL + '#lane-cto'); await page.waitForSelector('.secrow');
     { const n = sel => page.locator(sel + ' .itemrow').count();
-      ok(await page.locator('.secrow').count() === 14, 'CTO lane lists 14 sections');
+      ok(await page.locator('.secrow').count() === 18, 'CTO lane lists 18 sections');
       ok(await n('#cto-tech-strategy') === 6 && await n('#cto-engineering-delivery') === 6 && await n('#cto-operating-model') === 6 && await n('#cto-economics') === 8, 'CTO lane: 6 + 6 module lessons, shared operating model (6) and economics (8)');
       ok(await n('#cto-debt-sim') === 1 && await n('#cto-cost-sim') === 1 && await page.locator('#cto-cost-sim a[href="#run-brn-2"]').count() === 1 && await n('#cto-first-90') === 1 && await n('#cto-packets') === 1 && await n('#cto-role-plays') === 3 && await n('#cto-behavioral') === 1, 'CTO lane: BRN-6, BRN-2 under its own id, BR-13, BR-14, 3 role-plays, prompts');
       ok(/OK which two beats/.test(await page.locator('#cto-tmay').textContent()) && await n('#cto-tmay') === 0, 'CTO lane TMAY held back');
@@ -444,7 +448,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
         ok(await page.locator('#' + ln + '-incident-sim .cchip.draft').count() === sims.length, ln + ' incident sims carry Draft labels');
       }
       await page.goto(URL + '#lane-data-leadership'); await page.waitForSelector('.secrow');
-      ok(await page.locator('.secrow').count() === 12, 'data lane lists 12 sections'); }
+      ok(await page.locator('.secrow').count() === 16, 'data lane lists 16 sections'); }
     { const m = BANK.modules.find(x => x.id === 'risk');
       ok(m && m.lessons.length === 6 && m.checks.length === 12 && m.lessons.concat(m.checks).every(x => x.status === 'Draft' && x.levels.length), 'risk: 6 lessons, 12 Draft checks with levels');
       ok(m.lessons.every(l => l.body.every(p => /\((Read|Relayed|Inferred)/.test(p))), 'risk: every paragraph carries a tier tag');
@@ -463,7 +467,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     }
     await page.goto(URL + '#lane-ciso'); await page.waitForSelector('.secrow');
     { const n = sel => page.locator(sel + ' .itemrow').count();
-      ok(await page.locator('.secrow').count() === 11 && await page.locator('.secrow .soon').count() === 0, 'CISO lane lists 11 sections, all built');
+      ok(await page.locator('.secrow').count() === 15 && await page.locator('.secrow .soon').count() === 0, 'CISO lane lists 15 sections, all built');
       const roles = await page.locator('.roles .pill').allTextContents();
       ok(['CISO', 'VP Information Security', 'Head of Security', 'Director of Security Operations', 'Director of Governance, Risk and Compliance'].every(r => roles.indexOf(r) !== -1), 'CISO lane shows its five titles');
       ok(await n('#ciso-security-program') === 6 && await n('#ciso-risk') === 6 && await n('#ciso-operating-model') === 6 && await n('#ciso-economics') === 8, 'CISO lane: 6 module lessons, shared risk (6), operating model (6) and economics (8)');
@@ -535,6 +539,36 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
       ok(/roleplay: \{[^}]*overall: 'mean'/.test(src), "role-play overall is the rounded mean of the lines (Nov 28)"); }
     ok(/auto-renews for three years unless notice is given within 15 days/.test(BANK.roleplays.find(r => r.id === 'BRL-1').brief), 'BRL-1 brief gives the renewal notice (Nov 28)');
     ok(/^Any exception, or the safe route that avoids one/.test(BANK.roleplays.find(r => r.id === 'BRL-13').rubric[2]), 'BRL-13 rubric line 3 covers the no-exception route (Nov 28)');
+    // ---- Phase 5a: board, people and change, vendors (shared, every lane), BR-17, BR-18 (every lane), BRL-15..17
+    for (const id of ['brl-15', 'brl-16', 'brl-17']) {
+      await page.goto(URL + '#rp-' + id); await page.waitForSelector('.fbblock');
+      ok(/opens with/.test(await page.locator('main').textContent()), 'role-play ' + id + ' shows the opening line without Claude');
+    }
+    for (const ln of ['cio', 'ai-leadership', 'data-leadership', 'cto', 'ciso']) {
+      await page.goto(URL + '#lane-' + ln); await page.waitForSelector('.secrow');
+      const n = sel => page.locator(sel + ' .itemrow').count();
+      ok(await n('#' + ln + '-board') === 6 && await n('#' + ln + '-people-change') === 6 && await n('#' + ln + '-vendors') === 6, ln + ' lane lists the board, people and change, and vendor modules (6 lessons each)');
+      ok(await page.locator('#' + ln + '-board-briefing a[href="#packet-br-18"]').count() === 1 && await page.locator('#' + ln + '-board-briefing .cchip.draft').count() === 1, ln + ' lane lists BR-18 with a Draft label');
+      ok(await page.locator('#' + ln + '-board .cchip.draft').count() === 6 && await page.locator('#' + ln + '-people-change .cchip.draft').count() === 6 && await page.locator('#' + ln + '-vendors .cchip.draft').count() === 6, ln + ' lane: new module lessons carry Draft labels');
+    }
+    ok(await (async () => { await page.goto(URL + '#lane-ai-leadership'); await page.waitForSelector('.secrow'); return page.locator('#ai-leadership-packets a[href="#packet-br-17"]').count(); })() === 1, 'AI lane lists BR-17');
+    for (const [mid, pre] of [['board', 'bd'], ['people-change', 'pc'], ['vendors', 'bv']]) {
+      const m = BANK.modules.find(x => x.id === mid);
+      ok(m && m.lessons.length === 6 && m.checks.length === 12 && m.lessons.concat(m.checks).every(x => x.status === 'Draft' && x.levels.length), mid + ': 6 lessons, 12 Draft checks with levels');
+      ok(m.lessons.every(l => l.id.indexOf(pre + '-') === 0 && l.body.every(p => /\((Read|Relayed|Inferred)/.test(p))), mid + ': every paragraph carries a tier tag');
+      ok(!/\{\{|NaN|undefined/.test(JSON.stringify(m)), mid + ': no unfilled placeholder or NaN');
+      for (const l of m.lessons) {
+        await page.goto(URL + '#lesson-' + l.id); await page.waitForSelector('[data-act="check-pick"]');
+        for (const c of m.checks.filter(x => x.lesson === l.id)) {
+          await page.locator('[data-act="check-pick"][data-id="' + c.id + '"][data-j="' + c.answer + '"]').click(); await page.waitForTimeout(60);
+          ok(/Right/.test(await page.locator('#check-' + c.id.toLowerCase() + ' .verdict').textContent()), c.id + ' keyed answer marks right');
+        }
+      }
+    }
+    { const b17 = pk('BR-17'), t17 = JSON.stringify(b17.sections), b18 = pk('BR-18'), t18 = JSON.stringify(b18.sections);
+      ok(b17.stages[0].checklist.indexOf('High tier: A-05, A-08, A-12, A-14, A-15') !== -1 && /Translation browser extension/.test(t17) && !/\{\{|NaN|undefined/.test(t17), 'BR-17 filled from data/br17.json and the math module');
+      ok(b18.stages[2].checklist.indexOf('J-1, J-2, J-4 for $1,450k, $1,670k of value') !== -1 && /Route optimization/.test(t18) && /"Q4","92","95"/.test(t18) && !/\{\{|NaN|undefined/.test(t18), 'BR-18 filled from data/br18.json and the math module');
+      ok(JSON.stringify(b18.alsoIn) === JSON.stringify(['ai-leadership', 'data-leadership', 'cto', 'ciso']), 'BR-18 is listed in every lane'); }
     await ctx.close();
   }
 

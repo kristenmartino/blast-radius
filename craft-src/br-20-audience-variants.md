@@ -8,10 +8,10 @@ BR-10 built an AI literacy program for a 3,000-person utility: training tiers by
 
 | Client | People | Hours each (planned) | Paid rate |
 |---|---|---|---|
-| Harrow Lane Supply, a wholesale distributor | {{b18.sbStaff}} staff | {{b18.sbH}} | {{$b18.sbRate}} an hour |
-| Northfield Food Network, a food bank | {{b18.npStaff}} staff and {{b18.npVols}} volunteers | {{b18.npHStaff}} for staff, {{b18.npHVol}} for volunteers | {{$b18.npRate}} an hour (staff only) |
-| Calder State University | {{b18.unFac}} faculty and {{b18.unStu}} first-year students | {{b18.unHFac}} for faculty, {{b18.unHStu}} for students | not costed |
-| Ostrander & Vale, a creative agency | {{b18.agStaff}} staff | {{b18.agH}} | {{$b18.agRate}} an hour |
+| Harrow Lane Supply, a wholesale distributor | {{b20.sbStaff}} staff | {{b20.sbH}} | {{$b20.sbRate}} an hour |
+| Northfield Food Network, a food bank | {{b20.npStaff}} staff and {{b20.npVols}} volunteers | {{b20.npHStaff}} for staff, {{b20.npHVol}} for volunteers | {{$b20.npRate}} an hour (staff only) |
+| Calder State University | {{b20.unFac}} faculty and {{b20.unStu}} first-year students | {{b20.unHFac}} for faculty, {{b20.unHStu}} for students | not costed |
+| Ostrander & Vale, a creative agency | {{b20.agStaff}} staff | {{b20.agH}} | {{$b20.agRate}} an hour |
 
 ### What each client said
 
@@ -38,10 +38,10 @@ Planted: each client's worry maps to one competency it most needs: customer prom
 
 ### Hours and cost
 
-- Harrow Lane: {{b18.sbStaff}} × {{b18.sbH}} = {{b18.sbHours}} hours, {{$b18.sbCost}} of paid time.
-- Northfield: staff {{b18.npStaff}} × {{b18.npHStaff}} = {{b18.npStaffHours}} hours ({{$b18.npCost}}); volunteers {{b18.npVols}} × {{b18.npHVol}} = {{b18.npVolHours}} hours; {{b18.npHours}} hours in all.
-- Calder: faculty {{b18.unFac}} × {{b18.unHFac}} = {{b18.unFacHours}} hours; students {{b18.unStu}} × {{b18.unHStu}} = {{b18.unStuHours}} hours; {{b18.unHours}} hours in all.
-- Ostrander & Vale: {{b18.agStaff}} × {{b18.agH}} = {{b18.agHours}} hours, {{$b18.agCost}} of paid time.
+- Harrow Lane: {{b20.sbStaff}} × {{b20.sbH}} = {{b20.sbHours}} hours, {{$b20.sbCost}} of paid time.
+- Northfield: staff {{b20.npStaff}} × {{b20.npHStaff}} = {{b20.npStaffHours}} hours ({{$b20.npCost}}); volunteers {{b20.npVols}} × {{b20.npHVol}} = {{b20.npVolHours}} hours; {{b20.npHours}} hours in all.
+- Calder: faculty {{b20.unFac}} × {{b20.unHFac}} = {{b20.unFacHours}} hours; students {{b20.unStu}} × {{b20.unHStu}} = {{b20.unStuHours}} hours; {{b20.unHours}} hours in all.
+- Ostrander & Vale: {{b20.agStaff}} × {{b20.agH}} = {{b20.agHours}} hours, {{$b20.agCost}} of paid time.
 
 ## Model answer
 
@@ -49,25 +49,25 @@ Planted: each client's worry maps to one competency it most needs: customer prom
 
 - Harrow Lane: owner and staff in one group. Outcomes: write a request that gives the assistant the price list and terms (Description); check every price, date and promise against the system before sending (Discernment); the person who sends the email owns it (Diligence).
 - New rule: nothing the assistant drafts goes to a customer until a person checks prices, stock and delivery dates; the owner decides whether customers are told AI helped.
-- {{b18.sbHours}} hours, {{$b18.sbCost}}. Measure: customer complaints about wrong quotes, before and after.
+- {{b20.sbHours}} hours, {{$b20.sbCost}}. Measure: customer complaints about wrong quotes, before and after.
 
 ### Stage 2
 
 - Northfield: staff (fundraising, programs, operations) and volunteers. Outcomes: staff decide which tasks may use AI and keep client and donor records out of tools without an approved agreement (Delegation, Diligence); volunteers learn the two or three approved uses and what never to paste in.
 - New rule: a one-page list of approved tools and data that may go into them, signed off by the director.
-- {{b18.npHours}} hours ({{$b18.npCost}} of staff time; volunteer hours unpaid but real). Measure: data incidents and time saved on grant writing, measured on a sample.
+- {{b20.npHours}} hours ({{$b20.npCost}} of staff time; volunteer hours unpaid but real). Measure: data incidents and time saved on grant writing, measured on a sample.
 
 ### Stage 3
 
 - Calder: faculty and first-year students. Outcomes: faculty write a course-level statement of which uses are allowed on each assignment and design at least one assignment that assesses work with AI (Delegation, Diligence); students use AI as a learning partner, check what it tells them, and say how they used it (Discernment, Diligence).
 - New rule: every syllabus states its AI policy and how students disclose use.
-- {{b18.unHours}} hours. Measure: share of courses with a stated policy, and academic-integrity cases about AI.
+- {{b20.unHours}} hours. Measure: share of courses with a stated policy, and academic-integrity cases about AI.
 
 ### Stage 4
 
 - Ostrander & Vale: designers, writers and account staff. Outcomes: decide where AI belongs in each project and where the agency's own craft is the product (Delegation); tell clients how AI was used and follow each contract (Diligence); judge output against the brief and the agency's standard (Discernment).
 - New rule: every brief records the client's AI terms; no AI in deliverables where the contract bars it; no client or staff work uploaded to tools that train on it.
-- {{b18.agHours}} hours, {{$b18.agCost}}. Measure: briefs with AI terms recorded, and contract breaches (target zero).
+- {{b20.agHours}} hours, {{$b20.agCost}}. Measure: briefs with AI terms recorded, and contract breaches (target zero).
 
 ## Grading notes
 

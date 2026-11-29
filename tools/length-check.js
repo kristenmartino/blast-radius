@@ -1,12 +1,13 @@
 // Answer-length rule for new items (since Phase 3a). Academy items (AA-9): node tools/length-check.js '^AS-1[34]'.
 // the key is at most 1.3x the longest distractor, and strictly the longest
-// option in at most 30% of the lane's items. Default set: Phase 4b (SP). Phase 4a: node tools/length-check.js '^RK-|^BRN-[789]-'. Phase 3b: node tools/length-check.js '^(TS|ED)-|^BRN-6-'. Phase 3a: node tools/length-check.js '^(DST|DPV|EC-1[5-8])|^BRN-5-'
+// option in at most 30% of the lane's items. Default set: Phase 5a (BD, PC, BV). Phase 4b: node tools/length-check.js '^SP-'. Phase 4a: node tools/length-check.js '^RK-|^BRN-[789]-'. Phase 3b: node tools/length-check.js '^(TS|ED)-|^BRN-6-'. Phase 3a: node tools/length-check.js '^(DST|DPV|EC-1[5-8])|^BRN-5-'
 'use strict';
 const mods = { as: require('../content/strategy.js'), dst: require('../content/dst.js'), dpv: require('../content/dpv.js'), ec: require('../content/economics.js'),
-  ts: require('../content/techstrat.js'), ed: require('../content/delivery.js'), rk: require('../content/risk.js'), sp: require('../content/secprog.js') };
+  ts: require('../content/techstrat.js'), ed: require('../content/delivery.js'), rk: require('../content/risk.js'), sp: require('../content/secprog.js'),
+  bd: require('../content/board.js'), pc: require('../content/people.js'), bv: require('../content/vendors.js') };
 const runs = require('../sims-runs.js');
 const arg = process.argv.slice(2).find(a => a !== '-v');
-const only = arg ? new RegExp(arg) : /^SP-/;
+const only = arg ? new RegExp(arg) : /^(BD|PC|BV)-/;
 let n = 0, longest = 0;
 const bad = [];
 const look = (id, options, answer) => {

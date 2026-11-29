@@ -80,6 +80,14 @@ const TABLES = {
     .concat(D16.quarters.map(q => '| ' + [q.q, q.kevDue, q.kevMet, q.mttdH, q.mttcH, q.admins, q.adminsPR, q.critVendors, q.critReviewed, q.sev1, q.sev2, q.sent.toLocaleString('en-US'), q.clicked, '$' + q.planK.toLocaleString('en-US') + 'k', '$' + q.spentK.toLocaleString('en-US') + 'k'].join(' | ') + ' |')).join('\n');
   TABLES['b16.investments'] = ['| Id | Investment | First-year cost | Cuts expected loss a year |', '|---|---|---|---|']
     .concat(D16.investments.map(i => '| ' + i.id + ' | ' + i.name + ' | $' + i.costK + 'k | $' + i.cutK + 'k |')).join('\n'); }
+// Phase 5a tables: BR-17 (Fenwick & Sloane's AI inventory) and BR-18 (Corbel's quarterly figures and investments).
+{ const D17 = require('./data/br17.json'), D18 = require('./data/br18.json'), yn = b => b ? 'Yes' : 'No';
+  TABLES['b17.tools'] = ['| Id | Tool | Use | Owner | Source | Data | Decides about people | Vendor may train | Approved | Users | Cost a year | Same tool as |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
+    .concat(D17.tools.map(r => '| ' + [r.id, r.name, r.use, r.owner || '—', r.source, r.data, yn(r.decides), r.trains, yn(r.approved), r.users.toLocaleString('en-US'), '$' + r.costK + 'k', r.dupOf || '—'].join(' | ') + ' |')).join('\n');
+  TABLES['b18.quarters'] = ['| Quarter | Days | Portal minutes down | Major incidents | Programs | On track | Run | Change | Plan | Orders (thousands) | Cloud cost | Board-pack fixes | AI uses live | AI value measured | AI value claimed |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+    .concat(D18.quarters.map(q => '| ' + [q.q, q.days, q.down, q.majors, q.programs, q.onTrack, '$' + q.runK.toLocaleString('en-US') + 'k', '$' + q.changeK.toLocaleString('en-US') + 'k', '$' + q.planK.toLocaleString('en-US') + 'k', q.ordersK, '$' + q.cloudK + 'k', q.boardFixes, q.aiLive, '$' + q.aiMeasuredK + 'k', '$' + q.aiClaimedK.toLocaleString('en-US') + 'k'].join(' | ') + ' |')).join('\n');
+  TABLES['b18.investments'] = ['| Id | Investment | First-year cost | Value a year |', '|---|---|---|---|']
+    .concat(D18.investments.map(i => '| ' + i.id + ' | ' + i.name + ' | $' + i.costK + 'k | $' + i.valueK + 'k |')).join('\n'); }
 const tables = t => t.replace(/\{\{table:([a-z0-9.]+)\}\}/g, (m, k) => { if (!TABLES[k]) throw new Error('unknown table ' + m); return TABLES[k]; });
 
 // Content. Every item carries level tags from L.levels.
@@ -120,7 +128,10 @@ const MODS = [
   { id: 'tech-strategy', title: 'Technology strategy and architecture governance', prefix: 'ts', data: require('./content/techstrat.js') },
   { id: 'engineering-delivery', title: 'Engineering org and delivery', prefix: 'ed', data: require('./content/delivery.js') },
   { id: 'risk', title: 'Risk, security and incident leadership', prefix: 'rk', data: require('./content/risk.js') },
-  { id: 'security-program', title: 'Security program and board reporting', prefix: 'sp', data: require('./content/secprog.js') }
+  { id: 'security-program', title: 'Security program and board reporting', prefix: 'sp', data: require('./content/secprog.js') },
+  { id: 'board', title: 'Board and executive communication', prefix: 'bd', data: require('./content/board.js') },
+  { id: 'people-change', title: 'People and change', prefix: 'pc', data: require('./content/people.js') },
+  { id: 'vendors', title: 'Build, buy, partner and vendors', prefix: 'bv', data: require('./content/vendors.js') }
 ];
 const LINKS = require('./content/links.js');
 const BP = require('./content/prompts.js'), TMAY = require('./content/tmay.js'), TMAYD = require('./content/tmay-data.js'), TMAYC = require('./content/tmay-cto.js'), TMAYS = require('./content/tmay-ciso.js');
@@ -190,7 +201,7 @@ if (process.argv.includes('--record')) {
 const read = f => fs.readFileSync(path.join(here, f), 'utf8');
 const kitVersion = read('vendor/study-kit/VERSION').split('\n')[0].trim();
 // study-kit drops fields it does not know; carry lane and level tags across for the lane screen.
-for (const p of craft.packets) { const d = craftDefs.find(x => x.id === p.id); p.lane = d.lane; p.levels = d.levels; p.section = d.section; p.stages.forEach((s, i) => { s.level = d.stages[i].level; }); }
+for (const p of craft.packets) { const d = craftDefs.find(x => x.id === p.id); p.lane = d.lane; if (d.alsoIn) p.alsoIn = d.alsoIn; p.levels = d.levels; p.section = d.section; p.stages.forEach((s, i) => { s.level = d.stages[i].level; }); }
 const bank = { lanes: L.lanes, levels: L.levels, sections: L.sections, craft: craft.packets, runs: sims.runs, roleplays: sims.roleplays, kitVersion,
   modules: MODS.map(m => ({ id: m.id, title: m.title, lessons: m.data.lessons, checks: m.data.checks })), prompts: BP.prompts, storyBankVersion: BP.storyBankVersion, tmay: TMAY, tmayData: TMAYD, tmayCto: TMAYC, tmayCiso: TMAYS, links: LINKS };
 const LS = String.fromCharCode(0x2028), PS = String.fromCharCode(0x2029);
