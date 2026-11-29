@@ -274,7 +274,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     const links = await page.locator('#ai-leadership-links a.itemrow').evaluateAll(a => a.map(x => x.getAttribute('href')));
     ok(links.length === 13 && links.every(h => /^https:\/\/claude\.ai\/artifact\/(QYnRq1waW4tqzRKHHVBD7H|1kZMmGtxwBPidFEo3Uwfea)#[a-z0-9-]+$/.test(h)), 'links section: 13 links to Inspect & Adapt and Dry Run routes (' + links.length + ')');
     ok(['#deck-aigp', '#deck-aigov', '#deck-ab731', '#packet-cf-6', '#ai-c-en-01'].every(r => links.some(h => h.endsWith(r))), 'links include the AIGP, AI governance and AB-731 decks, CF-6 and AIPM-EN-01');
-    ok(await page.locator('#ai-leadership-strategy .cchip.draft').count() === 7 && await page.locator('#ai-leadership-packets .cchip.draft').count() === 6 && await page.locator('#ai-leadership-role-plays .cchip.draft').count() === 5, 'Phase 2b and 5a items labelled Draft');
+    ok(await page.locator('#ai-leadership-strategy .cchip.draft').count() === 7 && await page.locator('#ai-leadership-packets .cchip.draft').count() === 5 && await page.locator('#ai-leadership-role-plays .cchip.draft').count() === 5, 'Phase 2b and 5a items labelled Draft (BR-10 reviewed Nov 29)');
     ok(await page.locator('#ai-leadership-operating-model .cchip.draft').count() === 0, 'shared reviewed lessons stay unlabelled in the AI lane');
     // a shared lesson opened from the AI lane returns to the AI lane; from the CIO lane, to the CIO lane
     await page.locator('#ai-leadership-economics a[href="#lesson-ec-6"]').click(); await page.waitForSelector('[data-act="check-pick"]');
