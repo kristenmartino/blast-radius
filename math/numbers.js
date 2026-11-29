@@ -525,6 +525,61 @@ function compute() {
       N.b16['kev' + k] = r2(100 * q.kevMet / q.kevDue); N.b16['pr' + k] = r2(100 * q.adminsPR / q.admins);
       N.b16['vend' + k] = r2(100 * q.critReviewed / q.critVendors); N.b16['click' + k] = r2(100 * q.clicked / q.sent); }); }
 
+  // ---------------------------------------------------------------- Phase 5a: board (bd), people and change (pc), vendors (bv), BRL-15, BR-17, BR-18
+  { // bd-3 quarterly update; bd-5 budget defense ($k)
+    const bud = 40000, runPct = 68, run = bud * runPct / 100, chg = bud - run, cut = bud * 20 / 100;
+    N.bd = { ytdPlan: 22800, ytdSpend: 23140, ytdPct: r2(100 * 23140 / 22800),
+      bud, runPct, run, chg, cut, chgCutPct: r2(100 * cut / chg), chgLeft: chg - cut, chgLeftPct: r2(100 * (chg - cut) / chg) }; }
+  { // pc-1 span of control; pc-2 hiring funnel; pc-5 adoption (dollars)
+    const eng = 180, staff = 3000, issued = 2400, active = 1320, price = 30;
+    N.pc = { eng, span8: 8, mgr8: Math.ceil(eng / 8), span6: 6, mgr6: Math.ceil(eng / 6), mgrMore: Math.ceil(eng / 6) - Math.ceil(eng / 8),
+      hires: 12, accept: 75, offers: Math.ceil(12 * 100 / 75), onsiteToOffer: 25, onsites: Math.ceil(12 * 100 / 75) * 100 / 25,
+      staff, issued, active, idle: issued - active, activeIssuedPct: r2(100 * active / issued), activeStaffPct: r2(100 * active / staff),
+      price, idleYear: (issued - active) * price * 12 }; }
+  { // bv-2 price cap ($k); bv-3 consolidation (dollars); bv-4 service credits (dollars)
+    const base = 500, up = 7, cap = 3, y2u = r2(base * (1 + up / 100)), y3u = r2(base * (1 + up / 100) ** 2), y2c = r2(base * (1 + cap / 100)), y3c = r2(base * (1 + cap / 100) ** 2);
+    const tools = [{ users: 400, price: 120 }, { users: 250, price: 150 }, { users: 150, price: 90 }], cur = tools.reduce((a, x) => a + x.users * x.price, 0);
+    const newUsers = 800, newPrice = 105, mig = 30000, nw = newUsers * newPrice, save = cur - nw;
+    const fee = 20000, creditPct = 10, credit = fee * creditPct / 100, lossH = 15000, hours = 4, loss = lossH * hours;
+    N.bv = { base, up, cap, y2u, y3u, totU: r2(base + y2u + y3u), y2c, y3c, totC: r2(base + y2c + y3c), capSave: r2(y2u + y3u - y2c - y3c),
+      aU: 400, aP: 120, bU: 250, bP: 150, cU: 150, cP: 90, cur, newUsers, newPrice, nw, save, mig, payback: r2(12 * mig / save),
+      slaPct: 99.9, allowMin: r2(30 * 1440 * (100 - 99.9) / 100), fee, creditPct, credit, lossH, hours, loss, creditShare: r2(100 * credit / loss) }; }
+  { // BRL-15: the CFO on the assistant licences (dollars)
+    const lic = 3000, price = 30, active = 1620;
+    N.rp15 = { lic, price, annual: lic * price * 12, active, activePct: r2(100 * active / lic), inactive: lic - active, inactiveYear: (lic - active) * price * 12, claimedH: 6, measuredH: 1.5 }; }
+  { // BR-17 AI inventory (data in data/br17.json). Tier rule: High = Personal data and (decides about people, or the vendor may
+    // train on it or that is unknown); Medium = Personal or Confidential otherwise; Low = Public or Internal only. Duplicates merged.
+    const D = require('../data/br17.json'), T = D.tools, U = T.filter(x => !x.dupOf), dup = T.filter(x => x.dupOf);
+    const ids = L => L.map(x => x.id).join(', '), sum = (L, f) => L.reduce((a, x) => a + f(x), 0);
+    const tier = x => x.data === 'Personal' && (x.decides || x.trains !== 'No') ? 'High' : (x.data === 'Personal' || x.data === 'Confidential') ? 'Medium' : 'Low';
+    const hi = U.filter(x => tier(x) === 'High'), md = U.filter(x => tier(x) === 'Medium'), lo = U.filter(x => tier(x) === 'Low');
+    const sens = x => x.data === 'Personal' || x.data === 'Confidential';
+    N.b17 = { rows: T.length, unique: U.length, dup: dup.length, dupIds: ids(dup), dupK: sum(dup, x => x.costK), dupOf: dup.map(x => x.dupOf).join(', '),
+      high: hi.length, highIds: ids(hi), med: md.length, medIds: ids(md), low: lo.length, lowIds: ids(lo),
+      highUnapproved: hi.filter(x => !x.approved).length, unapproved: U.filter(x => !x.approved).length, approved: U.filter(x => x.approved).length,
+      noOwner: U.filter(x => !x.owner).length, noOwnerIds: ids(U.filter(x => !x.owner)),
+      trainsYes: U.filter(x => sens(x) && x.trains === 'Yes').length, trainsYesIds: ids(U.filter(x => sens(x) && x.trains === 'Yes')),
+      trainsUnk: U.filter(x => sens(x) && x.trains === 'Unknown').length, trainsUnkIds: ids(U.filter(x => sens(x) && x.trains === 'Unknown')),
+      decides: U.filter(x => x.decides).length, decidesIds: ids(U.filter(x => x.decides)),
+      approvedUsers: sum(U.filter(x => x.approved), x => x.users), totalK: sum(T, x => x.costK),
+      staff: D.staff, survey: D.surveyUnapproved, surveyPct: r2(100 * D.surveyUnapproved / D.staff) }; }
+  { // BR-18 quarterly board technology, data and AI briefing (data in data/br18.json)
+    const D = require('../data/br18.json'), Q = D.quarters, I = D.investments, sum = (L, f) => L.reduce((a, x) => a + f(x), 0);
+    const items = I.map(i => ({ id: i.id, cost: i.costK, cut: i.valueK })), b = bestSet(items, D.budgetK), g = greedy(items, D.budgetK);
+    const forced = I.filter(i => i.forced).map(i => i.id);
+    N.b18 = { budget: D.budgetK, bestIds: b.ids.join(', '), bestCost: b.cost, bestValue: b.cut, bestLeft: D.budgetK - b.cost,
+      greedyIds: g.ids.join(', '), greedyCost: g.cost, greedyValue: g.cut, gain: b.cut - g.cut, forcedIds: forced.join(', '),
+      greedyDropsForced: forced.filter(id => !g.ids.includes(id)).join(', ') || 'none',
+      unfunded: I.filter(i => !b.ids.includes(i.id)).map(i => i.id).join(', '), unfundedValue: sum(I.filter(i => !b.ids.includes(i.id)), i => i.valueK),
+      planY: sum(Q, q => q.planK), spendY: sum(Q, q => q.runK + q.changeK), spendPct: r2(100 * sum(Q, q => q.runK + q.changeK) / sum(Q, q => q.planK)),
+      majorsY: sum(Q, q => q.majors), fixesY: sum(Q, q => q.boardFixes), aiMeasuredY: Q[Q.length - 1].aiMeasuredK, aiClaimedY: Q[Q.length - 1].aiClaimedK,
+      aiGap4: Q[Q.length - 1].aiClaimedK - Q[Q.length - 1].aiMeasuredK };
+    Q.forEach((q, i) => { const k = i + 1;
+      N.b18['avail' + k] = r2(100 * (1 - q.down / (q.days * 1440))); N.b18['track' + k] = r2(100 * q.onTrack / q.programs);
+      N.b18['chg' + k] = r2(100 * q.changeK / (q.runK + q.changeK)); N.b18['cpo' + k] = r2(q.cloudK / q.ordersK);
+      N.b18['aiPct' + k] = r2(100 * q.aiMeasuredK / q.aiClaimedK); N.b18['down' + k] = q.down; N.b18['majors' + k] = q.majors;
+      N.b18['fixes' + k] = q.boardFixes; N.b18['ai' + k] = q.aiLive; }); }
+
   // ---------------------------------------------------------------- TMAY budgets (word counts of the bank's career introduction)
   const W = [20, 19, 17, 26, 24], stress = [3, 2];
   const wt = W.map((w, i) => w * (stress.indexOf(i) !== -1 ? 1.5 : 1)), sw = wt.reduce((a, b) => a + b, 0);
