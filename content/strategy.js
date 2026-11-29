@@ -7,6 +7,11 @@ const SRC = {
   cafStrategy: ['Microsoft Learn, Cloud Adoption Framework: AI Strategy (use cases, buy or build)', 'https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy', 'Read'],
   omb: ['OMB Memorandum M-25-21, Accelerating Federal Use of AI (April 2025)', 'https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf', 'Read'],
   gartner: ['Gartner press release, 30% of GenAI projects abandoned after proof of concept (July 29, 2024)', 'https://www.gartner.com/en/newsroom/press-releases/2024-07-29-gartner-predicts-30-percent-of-generative-ai-projects-will-be-abandoned-after-proof-of-concept-by-end-of-2025', 'Read'],
+  afFramework: ['Rick Dakan, Joseph Feller and Anthropic, The AI Fluency Framework (2025, CC BY-NC-SA 4.0)', 'https://assets.claude.com/334975cdec18f744b4fa511dc8518bd8d119d29d.pdf', 'Read'],
+  afTerms: ['Rick Dakan, Joseph Feller and Anthropic, AI Fluency: Key Terminology Cheat Sheet (2025, CC BY-NC-SA 4.0)', 'https://assets.claude.com/4396730ed190e691a3712cf2fd6bfe35509deca2.pdf', 'Read'],
+  afCourse: ['Anthropic Academy, AI Fluency: Framework & Foundations (course page: authors)', 'https://anthropic.skilljar.com/ai-fluency-framework-foundations', 'Read'],
+  afTeach: ['Anthropic Academy, Teaching AI Fluency (course page: lessons The Delegation-Diligence loop and The Description-Discernment loop)', 'https://anthropic.skilljar.com/teaching-ai-fluency', 'Read'],
+  afCreative: ['Anthropic Academy, AI Fluency for Creative Work (course page: lessons The Inner Loop and The Outer Loop)', 'https://anthropic.skilljar.com/ai-fluency-for-creative-work', 'Read'],
   metr: ['METR, Measuring the impact of early-2025 AI on experienced open-source developer productivity (July 10, 2025)', 'https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/', 'Read']
 };
 const ALL = ['director', 'vp', 'c-level'];
@@ -52,7 +57,16 @@ const lessons = [
       'A board update shows the portfolio by stage (idea, pilot, production, stopped), measured value next to what was claimed, cost per task, incidents and their fixes, and the decisions the board needs to make. (Inferred.)',
       'Keep capacity and cash apart: hours saved are capacity; savings are what left a budget. Mixing them undermines the CFO’s trust in the next number. (Inferred.)'
     ],
-    sources: [SRC.cafStrategy] }
+    sources: [SRC.cafStrategy] },
+  { id: 'as-7', title: 'AI fluency: the 4D framework', levels: ALL,
+    body: [
+      'Rick Dakan (Ringling College) and Joseph Feller (University College Cork) wrote the AI Fluency Framework with Anthropic (Read, AI Fluency: Framework & Foundations course page). It defines AI fluency as working with AI systems in ways that are effective, efficient, ethical and safe, and names three ways people work with AI: automation (the AI carries out a task a person defined), augmentation (person and AI work the task together as thinking partners) and agency (a person sets the AI up to act on their behalf later) (Read, The AI Fluency Framework and its Key Terminology Cheat Sheet).',
+      'Its four competencies: Delegation, deciding whether, when and how to use AI, which rests on understanding the goal, knowing what each system can and cannot do, and splitting the work; Description, telling the AI what output you want, how to approach the work and how to behave; Discernment, judging the output, the reasoning behind it and the AI’s behaviour; Diligence, taking responsibility by choosing systems with care, being open about AI’s part in the work and vouching for what you share (Read, Key Terminology Cheat Sheet).',
+      'Two Academy courses pair them into loops: Description with Discernment, and Delegation with Diligence; the creative work course calls the first the inner loop and the second the outer loop (Read, Teaching AI Fluency and AI Fluency for Creative Work course pages, lesson titles). In practice the inner loop is the back-and-forth of asking and judging during a task, and the outer loop is the decision to use AI at all and the responsibility for what goes out. (Inferred.)',
+      'For a leader the framework does two jobs. It gives a training program outcomes people can show: say which part of a task went to AI and why, describe the output needed, catch a wrong answer, and name who checked the result before it went out. It also shapes a policy: the Delegation questions become the list of approved uses, and the Diligence questions become the rules on disclosure and sign-off. (Inferred.)',
+      'Course completion shows attendance. Fluency shows in work, so assess it with a short task from the person’s own job, scored on each competency, with the evidence written down. (Inferred.)'
+    ],
+    sources: [SRC.afFramework, SRC.afTerms, SRC.afCourse, SRC.afTeach, SRC.afCreative] }
 ];
 const checks = [
   { id: 'AS-01', lesson: 'as-1', levels: ALL,
@@ -115,9 +129,20 @@ const checks = [
     options: ['Every model in use with its accuracy', 'Portfolio by stage, measured value against claimed, cost per task, incidents and the decisions needed', 'The number of employees trained', 'Vendor roadmaps'],
     answer: 1, why: 'The board needs value, cost, risk and the decisions in front of it.',
     whyNot: { 0: 'Too much detail and no decisions.', 2: 'An input measure.', 3: 'Not your plan.' } }
+,
+  { id: 'AS-13', lesson: 'as-7', levels: ALL,
+    stem: 'An analyst asks an assistant for “a summary” and gets two pages; the director wanted three bullets to read before a phone call. In the 4D framework, which competency would have prevented this?',
+    options: ['Delegation: deciding whether to use AI for this task at all', 'Description: stating the output, format and audience wanted', 'Discernment: judging the output after it arrives', 'Diligence: disclosing that AI wrote the summary'],
+    answer: 1, why: 'Defining the output, format, audience and style is Description (product description, in the framework’s terms).',
+    whyNot: { 0: 'Using AI for a summary was reasonable; the request was underspecified.', 2: 'Discernment catches the problem after the fact; Description prevents it.', 3: 'Disclosure does not change the length of the output.' } },
+  { id: 'AS-14', lesson: 'as-7', levels: ['vp', 'c-level'],
+    stem: 'HR proposes to measure an AI fluency program with a 20-question quiz on the four competencies’ definitions. What shows fluency better?',
+    options: ['Raise the pass mark on the same quiz to 90 percent', 'A short task from each person’s job, scored on each competency', 'Completion rates for the course, reported by department', 'A survey asking each person how confident and fluent they now feel'],
+    answer: 1, why: 'Fluency shows in work; a task in the person’s job, scored per competency with evidence, measures what they can do.',
+    whyNot: { 0: 'Knowing the definitions is not the same as doing the work.', 2: 'Completion shows attendance.', 3: 'Self-reports are claims (see as-5).' } }
 ];
 const { place } = require('./place.js');
-const POS = [3, 0, 2, 1, 0, 3, 2, 1, 1, 2, 3, 0];
+const POS = [3, 0, 2, 1, 0, 3, 2, 1, 1, 2, 3, 0, 2, 3];
 checks.forEach((c, i) => place(c, POS[i]));
 for (const x of lessons.concat(checks)) if (x.status === undefined) x.status = 'Draft';
 module.exports = { lessons, checks };

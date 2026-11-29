@@ -251,6 +251,26 @@ function compute() {
       timeCost: r2(hours * rate), total: r2(hours * rate + delivery), perHead: r2((hours * rate + delivery) / staff),
       timeSharePct: Math.round(1000 * hours * rate / (hours * rate + delivery)) / 10 }; }
 
+  // ---------------------------------------------------------------- BR-19 train-the-trainer for BR-10's champions (AA-11)
+  { const champs = 60, office = 360 + 1900, front = 700, gOffice = 15, gFront = 10, ttt = 6, len = 1.5, prep = 1, allow = 12, rate = 50, obsPct = 10, hrGroup = 25;
+    const sOffice = Math.ceil(office / gOffice), sFront = Math.ceil(front / gFront), sessions = sOffice + sFront;
+    const loadMax = Math.ceil(sessions / champs), atMax = sessions - champs * (loadMax - 1), atLess = champs - atMax;
+    const hMax = ttt + loadMax * (len + prep), hLess = ttt + (loadMax - 1) * (len + prep);
+    const champHours = champs * ttt + sessions * (len + prep), hrSessions = Math.ceil((office + front) / hrGroup), hrLoad = Math.ceil(hrSessions / champs);
+    const observe = Math.ceil(sessions * obsPct / 100);
+    N.b19 = { champs, office, front, gOffice, gFront, ttt, len, prep, allow, rate, obsPct, hrGroup, learners: office + front,
+      sOffice, sFront, sessions, loadMax, atMax, atLess, hMax, hLess, gapMax: hMax - allow, champHours, allowTotal: champs * allow,
+      overTotal: champHours - champs * allow, cost: r2(champHours * rate), observe, obsHours: observe * len,
+      hrSessions, hrLoad, hrHours: ttt + hrLoad * (len + prep) }; }
+
+  // ---------------------------------------------------------------- BR-20 four audience variants of BR-10 (AA-12)
+  { const sb = { staff: 40, h: 3, rate: 28 }, np = { staff: 120, hStaff: 3, vols: 400, hVol: 0.5, rate: 32 }, un = { fac: 600, hFac: 4, stu: 8000, hStu: 1 }, ag = { staff: 85, h: 3, rate: 60 };
+    N.b20 = { sbStaff: sb.staff, sbH: sb.h, sbRate: sb.rate, sbHours: sb.staff * sb.h, sbCost: r2(sb.staff * sb.h * sb.rate),
+      npStaff: np.staff, npHStaff: np.hStaff, npVols: np.vols, npHVol: np.hVol, npRate: np.rate, npStaffHours: np.staff * np.hStaff, npVolHours: np.vols * np.hVol,
+      npHours: np.staff * np.hStaff + np.vols * np.hVol, npCost: r2(np.staff * np.hStaff * np.rate),
+      unFac: un.fac, unHFac: un.hFac, unStu: un.stu, unHStu: un.hStu, unFacHours: un.fac * un.hFac, unStuHours: un.stu * un.hStu, unHours: un.fac * un.hFac + un.stu * un.hStu,
+      agStaff: ag.staff, agH: ag.h, agRate: ag.rate, agHours: ag.staff * ag.h, agCost: r2(ag.staff * ag.h * ag.rate) }; }
+
   // ---------------------------------------------------------------- BR-11 first 90 days as CAIO (data in data/br11.json)
   { const D = require('../data/br11.json'), T = D.tools, C = {}; D.contracts.forEach(c => { C[c.id] = c; });
     const qa = C['A-03'], wm = C['A-06'];
