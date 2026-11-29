@@ -167,7 +167,7 @@ function compute() {
   I.c80 = r2(I.fc4 * 0.8); I.c100 = I.fc4; I.c150 = r2(I.fc4 * 1.5);
   I.pay80 = commitCost(I.c80, 0.2, I.act4); I.pay100 = commitCost(I.c100, 0.2, I.act4); I.pay150 = commitCost(I.c150, 0.25, I.act4);
   I.plan80 = r2(I.fc4 - commitCost(I.c80, 0.2, I.fc4)); I.plan100 = r2(I.fc4 - commitCost(I.c100, 0.2, I.fc4)); I.plan150 = r2(I.fc4 - commitCost(I.c150, 0.25, I.fc4));
-  I.save80 = r2(I.act4 - I.pay80); I.save100 = r2(I.act4 - I.pay100); I.save150 = r2(I.act4 - I.pay150);
+  I.save80 = r2(I.act4 - I.pay80); I.save100 = r2(I.act4 - I.pay100); I.save150 = r2(I.act4 - I.pay150); I.over150 = r2(I.pay150 - I.act4);
   I.gpu = 22000; I.staff = 30000; I.selfFixed = I.gpu + I.staff;
   I.api5 = r2(V[4] * cBlend); I.selfGap = r2(I.selfFixed - I.api5);
   I.breakEvenM = Math.round(10 * I.selfFixed / cBlend / 1e6) / 10;
