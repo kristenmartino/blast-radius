@@ -71,7 +71,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     await fit(page, tag + ' CISO lane');
     for (const h of ['#lesson-om-1', '#lesson-om-2', '#lesson-om-4', '#lesson-om-5', '#lesson-ec-1', '#lesson-ec-3', '#lesson-ec-5', '#prompts-cio', '#packet-br-1', '#packet-br-6', '#packet-br-7', '#stage-br-1-2', '#stage-br-6-1', '#stage-br-7-2', '#run-brn-1', '#run-brn-2', '#rp-brl-1', '#rp-brl-3',
       // Phase 2b: AI leadership lane
-      '#lesson-as-1', '#lesson-as-5', '#lesson-ec-6', '#prompts-ai-leadership', '#packet-br-8', '#packet-br-9', '#packet-br-10', '#packet-br-11', '#stage-br-8-2', '#stage-br-9-2', '#stage-br-10-2', '#stage-br-11-1', '#run-brn-3', '#run-brn-4', '#rp-brl-4', '#rp-brl-6',
+      '#lesson-as-1', '#lesson-as-5', '#lesson-ec-6', '#prompts-ai-leadership', '#packet-br-8', '#packet-br-9', '#packet-br-10', '#packet-br-11', '#lesson-as-7', '#packet-br-19', '#packet-br-20', '#stage-br-19-2', '#stage-br-20-4', '#stage-br-8-2', '#stage-br-9-2', '#stage-br-10-2', '#stage-br-11-1', '#run-brn-3', '#run-brn-4', '#rp-brl-4', '#rp-brl-6',
       // Phase 3a: data leadership lane
       '#lesson-dst-1', '#lesson-dst-6', '#lesson-dpv-1', '#lesson-dpv-6', '#lesson-ec-7', '#lesson-ec-8', '#prompts-data-leadership', '#packet-br-12', '#stage-br-12-1', '#stage-br-12-4', '#run-brn-5', '#rp-brl-7', '#rp-brl-8',
       // Phase 3b: CTO lane (every new screen)
@@ -258,14 +258,14 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     const roles = await page.locator('.roles .pill').allTextContents();
     ok(roles.join('|') === 'Director of AI Enablement|AI Program Lead|AI Governance Lead|Head of AI Transformation|VP/SVP Enterprise AI|Head of AI|Chief AI Officer (CAIO)', 'AI lane shows its seven titles');
     const n = sel => page.locator(sel + ' .itemrow').count();
-    ok(await n('#ai-leadership-strategy') === 6 && await n('#ai-leadership-operating-model') === 6 && await n('#ai-leadership-economics') === 8, 'AI lane: 6 strategy lessons, shared operating model (6) and economics (8)');
+    ok(await n('#ai-leadership-strategy') === 7 && await n('#ai-leadership-operating-model') === 6 && await n('#ai-leadership-economics') === 8, 'AI lane: 7 strategy lessons (as-7, AA-9), shared operating model (6) and economics (8)');
     ok(await n('#ai-leadership-cost-sim') === 1 && await n('#ai-leadership-rollout-sim') === 1 && await n('#ai-leadership-intake-sim') === 1, 'AI lane: BRN-2 cross-listed, rollout and intake sims');
-    ok(await n('#ai-leadership-packets') === 4 && await n('#ai-leadership-first-90') === 1 && await n('#ai-leadership-role-plays') === 5 && await n('#ai-leadership-behavioral') === 1, 'AI lane: 4 packets, first 90 days, 5 role-plays, prompts');
+    ok(await n('#ai-leadership-packets') === 6 && await n('#ai-leadership-first-90') === 1 && await n('#ai-leadership-role-plays') === 5 && await n('#ai-leadership-behavioral') === 1, 'AI lane: 6 packets (BR-19, BR-20 added), first 90 days, 5 role-plays, prompts');
     ok(await page.locator('#ai-leadership-cost-sim a[href="#run-brn-2"]').count() === 1, 'BRN-2 listed in the AI lane under its own id');
     const links = await page.locator('#ai-leadership-links a.itemrow').evaluateAll(a => a.map(x => x.getAttribute('href')));
     ok(links.length === 13 && links.every(h => /^https:\/\/claude\.ai\/artifact\/(QYnRq1waW4tqzRKHHVBD7H|1kZMmGtxwBPidFEo3Uwfea)#[a-z0-9-]+$/.test(h)), 'links section: 13 links to Inspect & Adapt and Dry Run routes (' + links.length + ')');
     ok(['#deck-aigp', '#deck-aigov', '#deck-ab731', '#packet-cf-6', '#ai-c-en-01'].every(r => links.some(h => h.endsWith(r))), 'links include the AIGP, AI governance and AB-731 decks, CF-6 and AIPM-EN-01');
-    ok(await page.locator('#ai-leadership-strategy .cchip.draft').count() === 6 && await page.locator('#ai-leadership-packets .cchip.draft').count() === 4 && await page.locator('#ai-leadership-role-plays .cchip.draft').count() === 5, 'Phase 2b and 5a items labelled Draft');
+    ok(await page.locator('#ai-leadership-strategy .cchip.draft').count() === 7 && await page.locator('#ai-leadership-packets .cchip.draft').count() === 6 && await page.locator('#ai-leadership-role-plays .cchip.draft').count() === 5, 'Phase 2b and 5a items labelled Draft');
     ok(await page.locator('#ai-leadership-operating-model .cchip.draft').count() === 0, 'shared reviewed lessons stay unlabelled in the AI lane');
     // a shared lesson opened from the AI lane returns to the AI lane; from the CIO lane, to the CIO lane
     await page.locator('#ai-leadership-economics a[href="#lesson-ec-6"]').click(); await page.waitForSelector('[data-act="check-pick"]');
@@ -302,6 +302,9 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     ok(pk('BR-8').stages[1].checklist.indexOf('Top five: R-003, R-020, R-006, R-018, R-010') !== -1, 'BR-8 top five filled from the math module');
     ok(pk('BR-9').stages[1].checklist.indexOf('Measured capacity $4,305,600 a year') !== -1, 'BR-9 measured case filled');
     ok(pk('BR-10').stages[1].checklist.indexOf('Total $894,000, $298 a person') !== -1, 'BR-10 full cost filled');
+    ok(pk('BR-19').stages[1].checklist.indexOf('221 workshops (151 office, 70 frontline)') !== -1 && pk('BR-19').stages[1].checklist.indexOf('Champion time $45,625') !== -1 && pk('BR-19').stages[1].checklist.indexOf('Busiest champions run 4 workshops, 16 hours') !== -1, 'BR-19 workshops, hours and cost filled');
+    ok(pk('BR-20').stages[1].checklist.indexOf('560 hours in all, $11,520 of staff time') !== -1 && pk('BR-20').stages[3].checklist.indexOf('255 hours, $15,300') !== -1, 'BR-20 hours and costs filled');
+    { const a7 = BANK.modules[2].lessons.find(l => l.id === 'as-7'); ok(a7 && a7.sources.length === 5 && a7.sources.every(x => x[2] === 'Read') && BANK.modules[2].checks.filter(c => c.lesson === 'as-7').length === 2, 'as-7 has five Read sources and two checks'); }
     ok(pk('BR-11').stages[1].checklist.indexOf('Home underwriting notice is due in 10 days') !== -1 && JSON.stringify(pk('BR-11').sections).indexOf('Quarrel Labs') !== -1, 'BR-11 notice date and tables filled');
     await page.goto(URL + '#stage-br-8-2'); await page.waitForSelector('#craft-text');
     ok(/Corrected ranking/.test(await page.locator('main').textContent()), 'stage BR-8.2 opens');
