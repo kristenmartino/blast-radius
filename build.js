@@ -164,9 +164,10 @@ for (const ln in LINKS) { if (sectionIds.indexOf(ln + '-links') === -1) errors.p
   for (const g of LINKS[ln]) for (const x of g.items) if (!/^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+#[a-z0-9-]+$/.test(x.url) || !x.title || !x.app || !x.note) errors.push('link ' + (x.title || '?') + ': artifact URL with a route, title, app and note required'); }
 for (const id of sectionIds) if (/-links$/.test(id) && !LINKS[id.replace(/-links$/, '')]) errors.push(id + ': no links listed');
 // TMAY: five beats with budgets that add up to the target range (rounding allowed: one second each way).
-{ const lo = TMAY.beats.reduce((a, b) => a + b.lo, 0), hi = TMAY.beats.reduce((a, b) => a + b.hi, 0);
-  if (TMAY.beats.length !== 5 || Math.abs(lo - 60) > 1 || Math.abs(hi - 75) > 1) errors.push('TMAY: five beats summing to 60 and 75 seconds (got ' + lo + ', ' + hi + ')');
-  if (TMAY.beats.filter(b => b.stressed).length !== 2) errors.push('TMAY: two stressed beats');
+{ for (const T of [TMAY, TMAYD, TMAYC, TMAYS, TMAYA]) { const lo = T.beats.reduce((a, b) => a + b.lo, 0), hi = T.beats.reduce((a, b) => a + b.hi, 0);
+    if (T.beats.length !== 5 || Math.abs(lo - 60) > 1 || Math.abs(hi - 75) > 1) errors.push(T.id + ': five beats summing to 60 and 75 seconds (got ' + lo + ', ' + hi + ')');
+    if (T.beats.filter(b => b.stressed).length !== 2) errors.push(T.id + ': two stressed beats');
+    if (!T.forRoles || !T.cut30 || !(T.openers || []).length) errors.push(T.id + ': forRoles, cut30 and openers'); }
   if (TMAYD.closes.map(c => c.role).sort().join() !== Array.from(new Set(L.lanes.find(l => l.id === 'data-leadership').roles)).sort().join()) errors.push('TMAY data: one close per data-leadership title');
   if (TMAYC.closes.map(c => c.role).sort().join() !== Array.from(new Set(L.lanes.find(l => l.id === 'cto').roles)).sort().join()) errors.push('TMAY CTO: one close per CTO-lane title');
   if (TMAYS.closes.map(c => c.role).sort().join() !== Array.from(new Set(L.lanes.find(l => l.id === 'ciso').roles)).sort().join()) errors.push('TMAY CISO: one close per CISO-lane title');

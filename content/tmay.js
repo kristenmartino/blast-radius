@@ -5,12 +5,12 @@
 // bank's Short practice answers section. Budgets split 60 to 75 seconds by each paragraph's word count
 // (20, 19, 17, 26, 24 words, counted Nov 24 from the bank copy, version 1794287102-8e21), with the two stressed beats
 // weighted 1.5 (Dry Run's design, Inferred). Budgets come from math/numbers.js (N.tm), checked in Python.
-// pendingOk: the stressed beats need Kristen's OK before the screen is shown (her approval of Phase 2a item 3).
+// pendingOk: the stressed beats needed Kristen's OK before the screen is shown; she approved IBM and RealPage Nov 29.
 'use strict';
 const { compute } = require('../math/numbers.js');
 const TM = compute().tm;
 module.exports = {
-  id: 'tmay-cio', lane: 'cio', status: 'Draft', pendingOk: true,
+  id: 'tmay-cio', lane: 'cio', status: 'Draft', pendingOk: false, forRoles: 'CIO-family roles',
   bankUrl: 'https://claude.ai/artifact/J5TiiDwLanHF9oMU1UFPJ6#practice',
   bankVersion: '1794287102-8e21 (copy of Nov 10, 2026)',
   targetSec: [60, 75], cutSec: 30,

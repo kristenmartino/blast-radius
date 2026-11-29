@@ -1,9 +1,19 @@
-// Tell me about yourself, AI leadership version (Phase 5b). Uses the same five beats and budgets as the CIO-family version
-// (content/tmay.js; bank text is never copied in) with a close for each of the seven AI leadership titles. Built hidden: pendingOk,
-// because the stressed beats for AI leadership roles need Kristen's OK before the screen is shown (as for the other lanes).
+// Tell me about yourself, AI leadership version (Phase 5b). Uses the same five beats as the CIO-family version, with its own stressed beats and budgets
+// (content/tmay.js; bank text is never copied in) with a close for each of the seven AI leadership titles. Built hidden; shown since Kristen approved its stressed beats (Nov 29).
 'use strict';
+const BASE = require('./tmay.js'), TL = require('../math/numbers.js').compute().tmL.ai, STRESS = [2, 4];
 module.exports = {
-  id: 'tmay-ai', lane: 'ai-leadership', status: 'Draft', pendingOk: true,
+  id: 'tmay-ai', lane: 'ai-leadership', status: 'Draft', pendingOk: false, forRoles: 'AI leadership roles',
+  // Stressed beats approved by Kristen Nov 29 (beats 3 and 5); budgets from math/numbers.js (N.tmL.ai), checked in Python.
+  bankUrl: BASE.bankUrl, bankVersion: BASE.bankVersion, targetSec: BASE.targetSec, cutSec: BASE.cutSec,
+  beats: BASE.beats.map((b, i) => ({ n: b.n, cue: b.cue, job: b.job, stressed: STRESS.includes(i), lo: TL.lo[i], hi: TL.hi[i] })),
+  cut30: 'One sentence covering beats 1 and 2, one sentence of beat 3, then beat 5 in full.',
+  openers: [
+    { q: 'Tell me about yourself.', use: 'All five beats in order, then the close for the role.' },
+    { q: 'What have you built with AI?', use: 'Beat 5 in full, then beat 3 in one line, then the close.' },
+    { q: 'Give me the short version.', use: 'The 30-second cut.' },
+    { q: 'What have you been doing since RealPage?', use: 'Start at beat 5, then link back to beat 4 in one line.' }
+  ],
   closes: [
     { role: 'Director of AI Enablement', text: 'Close by naming how many people use AI tools well today, the first group you would help next, and how you would measure it.' },
     { role: 'AI Program Lead', text: 'Close by naming the programs you would run first, the exit criteria you would set before each pilot, and when leadership would see results.' },

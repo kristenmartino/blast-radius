@@ -659,6 +659,11 @@ function compute() {
   const W = [20, 19, 17, 26, 24], stress = [3, 2];
   const wt = W.map((w, i) => w * (stress.indexOf(i) !== -1 ? 1.5 : 1)), sw = wt.reduce((a, b) => a + b, 0);
   N.tm = { lo: wt.map(x => Math.round(60 * x / sw)), hi: wt.map(x => Math.round(75 * x / sw)) };
+  // Lane versions (Kristen approved Nov 29): same words, different stressed beats (0-based beat index).
+  const laneStress = { data: [0, 1], ai: [2, 4], cto: [2, 4], ciso: [3, 2] };
+  N.tmL = {};
+  for (const k in laneStress) { const lw = W.map((w, i) => w * (laneStress[k].indexOf(i) !== -1 ? 1.5 : 1)), ls = lw.reduce((a, b) => a + b, 0);
+    N.tmL[k] = { lo: lw.map(x => Math.round(60 * x / ls)), hi: lw.map(x => Math.round(75 * x / ls)) }; }
   return N;
 }
 
