@@ -733,4 +733,11 @@ for i, x in enumerate(w):
     put('tm.lo.%d' % i, int((60 * x / sum(w)).quantize(D(1), rounding=ROUND_HALF_UP)))
     put('tm.hi.%d' % i, int((75 * x / sum(w)).quantize(D(1), rounding=ROUND_HALF_UP)))
 
+# ---- TMAY lane versions (approved Nov 29): same words, different stressed beats
+for lk, st in dict(data={0, 1}, ai={2, 4}, cto={2, 4}, ciso={3, 2}).items():
+    lw = [D(x) * (D('1.5') if i in st else 1) for i, x in enumerate(words)]
+    for i, x in enumerate(lw):
+        put('tmL.%s.lo.%d' % (lk, i), int((60 * x / sum(lw)).quantize(D(1), rounding=ROUND_HALF_UP)))
+        put('tmL.%s.hi.%d' % (lk, i), int((75 * x / sum(lw)).quantize(D(1), rounding=ROUND_HALF_UP)))
+
 print(json.dumps(out, indent=1))

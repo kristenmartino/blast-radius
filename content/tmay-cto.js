@@ -1,9 +1,19 @@
-// Tell me about yourself, CTO version. Uses the same five beats and budgets as the CIO-family version
-// (content/tmay.js; bank text is never copied in) with a close for each of the six CTO-lane titles. Built hidden: pendingOk,
-// because the stressed beats for engineering-leadership roles need Kristen's OK before the screen is shown (Phase 3b proposal item 11).
+// Tell me about yourself, CTO version. Uses the same five beats as the CIO-family version, with its own stressed beats and budgets
+// (content/tmay.js; bank text is never copied in) with a close for each of the six CTO-lane titles. Built hidden; shown since Kristen approved its stressed beats (Nov 29).
 'use strict';
+const BASE = require('./tmay.js'), TL = require('../math/numbers.js').compute().tmL.cto, STRESS = [2, 4];
 module.exports = {
-  id: 'tmay-cto', lane: 'cto', status: 'Draft', pendingOk: true,
+  id: 'tmay-cto', lane: 'cto', status: 'Draft', pendingOk: false, forRoles: 'engineering-leadership roles',
+  // Stressed beats approved by Kristen Nov 29 (beats 3 and 5); budgets from math/numbers.js (N.tmL.cto), checked in Python.
+  bankUrl: BASE.bankUrl, bankVersion: BASE.bankVersion, targetSec: BASE.targetSec, cutSec: BASE.cutSec,
+  beats: BASE.beats.map((b, i) => ({ n: b.n, cue: b.cue, job: b.job, stressed: STRESS.includes(i), lo: TL.lo[i], hi: TL.hi[i] })),
+  cut30: 'One sentence covering beats 1 and 2, one sentence of beat 3, then beat 5 in full.',
+  openers: [
+    { q: 'Tell me about yourself.', use: 'All five beats in order, then the close for the role.' },
+    { q: 'Walk me through what you have built.', use: 'Beat 3, then beat 5, then the close.' },
+    { q: 'Give me the short version.', use: 'The 30-second cut.' },
+    { q: 'What have you been doing since RealPage?', use: 'Start at beat 5, then link back to beat 4 in one line.' }
+  ],
   closes: [
     { role: 'CTO', text: 'Close by naming the technology bet this company has to get right and the first measure you would put in front of the board.' },
     { role: 'VP Engineering', text: 'Close by naming the teams you would lead, how you would know delivery is improving, and the first thing you would change.' },
