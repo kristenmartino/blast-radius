@@ -34,12 +34,17 @@ module.exports = {
   ],
   // Phase 4a (approved Nov 24): the shared risk module and the incident sims (BRN-7..9) are listed in every active lane;
   // Phase 4b activates the CISO lane, which lists all three runs.
+  // Phase 5a (approved Nov 28): the board, people and change, and vendor modules and the board briefing packet (BR-18) are listed in every active lane.
   // Sections for each active lane. Section ids are link ids (lane-section) and never change once published.
   sections: {
     cio: [
       { id: 'operating-model', title: 'Operating model', kind: 'Shared module', phase: 1 },
       { id: 'economics', title: 'Technology economics', kind: 'Shared module', phase: 2 },
       { id: 'risk', title: 'Risk, security and incident leadership', kind: 'Shared module', phase: 4 },
+      { id: 'board', title: 'Board and executive communication', kind: 'Shared module', phase: 5 },
+      { id: 'people-change', title: 'People and change', kind: 'Shared module', phase: 5 },
+      { id: 'vendors', title: 'Build, buy, partner and vendors', kind: 'Shared module', phase: 5 },
+      { id: 'board-briefing', title: 'Quarterly board briefing', kind: 'Craft packet', phase: 5 },
       { id: 'portfolio-cases', title: 'ERP and CRM portfolio cases', kind: 'Cases', phase: 1 },
       { id: 'first-90', title: 'First 90 days as CIO', kind: 'Craft packet', phase: 2 },
       { id: 'renewal-sim', title: 'Vendor and license renewal', kind: 'Simulation', phase: 1 },
@@ -55,6 +60,10 @@ module.exports = {
       { id: 'operating-model', title: 'Operating model', kind: 'Shared module', phase: 1 },
       { id: 'economics', title: 'Technology economics', kind: 'Shared module', phase: 2 },
       { id: 'risk', title: 'Risk, security and incident leadership', kind: 'Shared module', phase: 4 },
+      { id: 'board', title: 'Board and executive communication', kind: 'Shared module', phase: 5 },
+      { id: 'people-change', title: 'People and change', kind: 'Shared module', phase: 5 },
+      { id: 'vendors', title: 'Build, buy, partner and vendors', kind: 'Shared module', phase: 5 },
+      { id: 'board-briefing', title: 'Quarterly board briefing', kind: 'Craft packet', phase: 5 },
       { id: 'cost-sim', title: 'Inference at scale', kind: 'Simulation', phase: 2 },
       { id: 'rollout-sim', title: 'AI assistant rollout', kind: 'Simulation', phase: 2 },
       { id: 'intake-sim', title: 'Intake queue', kind: 'Simulation', phase: 2 },
@@ -72,6 +81,10 @@ module.exports = {
       { id: 'operating-model', title: 'Operating model', kind: 'Shared module', phase: 1 },
       { id: 'economics', title: 'Technology economics', kind: 'Shared module', phase: 2 },
       { id: 'risk', title: 'Risk, security and incident leadership', kind: 'Shared module', phase: 4 },
+      { id: 'board', title: 'Board and executive communication', kind: 'Shared module', phase: 5 },
+      { id: 'people-change', title: 'People and change', kind: 'Shared module', phase: 5 },
+      { id: 'vendors', title: 'Build, buy, partner and vendors', kind: 'Shared module', phase: 5 },
+      { id: 'board-briefing', title: 'Quarterly board briefing', kind: 'Craft packet', phase: 5 },
       { id: 'platform-sim', title: 'Data platform, eight quarters', kind: 'Simulation', phase: 3 },
       { id: 'incident-sim', title: 'Incidents and risk events', kind: 'Simulation', phase: 4 },
       { id: 'first-90', title: 'First 90 days as Chief Data Officer', kind: 'Craft packet', phase: 3 },
@@ -87,6 +100,10 @@ module.exports = {
       { id: 'operating-model', title: 'Operating model', kind: 'Shared module', phase: 1 },
       { id: 'economics', title: 'Technology economics', kind: 'Shared module', phase: 2 },
       { id: 'risk', title: 'Risk, security and incident leadership', kind: 'Shared module', phase: 4 },
+      { id: 'board', title: 'Board and executive communication', kind: 'Shared module', phase: 5 },
+      { id: 'people-change', title: 'People and change', kind: 'Shared module', phase: 5 },
+      { id: 'vendors', title: 'Build, buy, partner and vendors', kind: 'Shared module', phase: 5 },
+      { id: 'board-briefing', title: 'Quarterly board briefing', kind: 'Craft packet', phase: 5 },
       { id: 'debt-sim', title: 'Tech debt vs. features, eight quarters', kind: 'Simulation', phase: 3 },
       { id: 'cost-sim', title: 'Inference at scale', kind: 'Simulation', phase: 2 },
       { id: 'incident-sim', title: 'Incidents and risk events', kind: 'Simulation', phase: 4 },
@@ -100,6 +117,10 @@ module.exports = {
     ciso: [
       { id: 'security-program', title: 'Security program and board reporting', kind: 'Module', phase: 4 },
       { id: 'risk', title: 'Risk, security and incident leadership', kind: 'Shared module', phase: 4 },
+      { id: 'board', title: 'Board and executive communication', kind: 'Shared module', phase: 5 },
+      { id: 'people-change', title: 'People and change', kind: 'Shared module', phase: 5 },
+      { id: 'vendors', title: 'Build, buy, partner and vendors', kind: 'Shared module', phase: 5 },
+      { id: 'board-briefing', title: 'Quarterly board briefing', kind: 'Craft packet', phase: 5 },
       { id: 'operating-model', title: 'Operating model', kind: 'Shared module', phase: 1 },
       { id: 'economics', title: 'Technology economics', kind: 'Shared module', phase: 2 },
       { id: 'incident-sim', title: 'Incidents and risk events', kind: 'Simulation', phase: 4 },

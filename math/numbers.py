@@ -596,6 +596,69 @@ for n, q in enumerate(qs, 1):
     put('b16.kev%d' % n, c(D(100 * q['kevMet']) / q['kevDue'])); put('b16.pr%d' % n, c(D(100 * q['adminsPR']) / q['admins']))
     put('b16.vend%d' % n, c(D(100 * q['critReviewed']) / q['critVendors'])); put('b16.click%d' % n, c(D(100 * q['clicked']) / q['sent']))
 
+# ---- Phase 5a: board, people and change, vendors, BRL-15, BR-17, BR-18 (written from the lesson and packet rules)
+bud = D(40000); run = bud * 68 / 100; chg = bud - run; cut = bud * 20 / 100
+for k_, v in dict(ytdPlan=22800, ytdSpend=23140, ytdPct=c(D(2314000) / 22800), bud=bud, runPct=68, run=run, chg=chg, cut=cut,
+                  chgCutPct=c(100 * cut / chg), chgLeft=chg - cut, chgLeftPct=c(100 * (chg - cut) / chg)).items(): put('bd.' + k_, v)
+
+eng = 180; offers = math.ceil(D(12) / D('0.75'))
+for k_, v in dict(eng=eng, span8=8, mgr8=math.ceil(D(eng) / 8), span6=6, mgr6=math.ceil(D(eng) / 6), mgrMore=math.ceil(D(eng) / 6) - math.ceil(D(eng) / 8),
+                  hires=12, accept=75, offers=offers, onsiteToOffer=25, onsites=offers * 4,
+                  staff=3000, issued=2400, active=1320, idle=1080, activeIssuedPct=c(D(132000) / 2400), activeStaffPct=c(D(132000) / 3000),
+                  price=30, idleYear=1080 * 30 * 12).items(): put('pc.' + k_, v)
+
+b0 = D(500); g7, g3 = D('1.07'), D('1.03')
+y2u, y3u, y2c, y3c = c(b0 * g7), c(b0 * g7 * g7), c(b0 * g3), c(b0 * g3 * g3)
+cur = 400 * 120 + 250 * 150 + 150 * 90; nw = 800 * 105
+for k_, v in dict(base=500, up=7, cap=3, y2u=y2u, y3u=y3u, totU=b0 + y2u + y3u, y2c=y2c, y3c=y3c, totC=b0 + y2c + y3c, capSave=y2u + y3u - y2c - y3c,
+                  aU=400, aP=120, bU=250, bP=150, cU=150, cP=90, cur=cur, newUsers=800, newPrice=105, nw=nw, save=cur - nw, mig=30000,
+                  payback=c(D(12 * 30000) / (cur - nw)), slaPct=D('99.9'), allowMin=c(D(30 * 1440) * D('0.001')), fee=20000, creditPct=10, credit=2000,
+                  lossH=15000, hours=4, loss=60000, creditShare=c(D(100 * 2000) / 60000)).items(): put('bv.' + k_, v)
+
+for k_, v in dict(lic=3000, price=30, annual=3000 * 30 * 12, active=1620, activePct=c(D(162000) / 3000), inactive=1380,
+                  inactiveYear=1380 * 30 * 12, claimedH=6, measuredH=D('1.5')).items(): put('rp15.' + k_, v)
+
+B17 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'br17.json')))
+tl17 = B17['tools']; dp = [x for x in tl17 if x['dupOf'] != '']
+RANK17 = {'Public': 0, 'Internal': 1, 'Confidential': 2, 'Personal': 3}
+uq = [dict(x, data=max([x['data']] + [d['data'] for d in dp if d['dupOf'] == x['id']], key=RANK17.get)) for x in tl17 if x['dupOf'] == '']
+def tier17(x):
+    if x['data'] == 'Personal':
+        return 'High' if x['decides'] or x['trains'] in ('Yes', 'Unknown') else 'Medium'
+    return 'Medium' if x['data'] == 'Confidential' else 'Low'
+def ids_(L): return ', '.join(x['id'] for x in L)
+hi17 = [x for x in uq if tier17(x) == 'High']; md17 = [x for x in uq if tier17(x) == 'Medium']; lo17 = [x for x in uq if tier17(x) == 'Low']
+sens17 = [x for x in uq if x['data'] in ('Personal', 'Confidential')]
+for k_, v in dict(rows=len(tl17), unique=len(uq), dup=len(dp), dupIds=ids_(dp), dupK=sum(x['costK'] for x in dp), dupOf=', '.join(x['dupOf'] for x in dp),
+                  high=len(hi17), highIds=ids_(hi17), med=len(md17), medIds=ids_(md17), low=len(lo17), lowIds=ids_(lo17),
+                  highUnapproved=sum(1 for x in hi17 if not x['approved']), unapproved=sum(1 for x in uq if not x['approved']), approved=sum(1 for x in uq if x['approved']),
+                  noOwner=sum(1 for x in uq if x['owner'] == ''), noOwnerIds=ids_([x for x in uq if x['owner'] == '']),
+                  trainsYes=sum(1 for x in sens17 if x['trains'] == 'Yes'), trainsYesIds=ids_([x for x in sens17 if x['trains'] == 'Yes']),
+                  trainsUnk=sum(1 for x in sens17 if x['trains'] == 'Unknown'), trainsUnkIds=ids_([x for x in sens17 if x['trains'] == 'Unknown']),
+                  decides=sum(1 for x in uq if x['decides']), decidesIds=ids_([x for x in uq if x['decides']]),
+                  approvedUsers=sum(x['users'] for x in uq if x['approved']), totalK=sum(x['costK'] for x in tl17),
+                  staff=B17['staff'], survey=B17['surveyUnapproved'], surveyPct=c(D(100 * B17['surveyUnapproved']) / B17['staff'])).items(): put('b17.' + k_, v)
+
+B18 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'br18.json')))
+q18, i18 = B18['quarters'], B18['investments']
+inv18 = [(i['id'], i['costK'], i['valueK']) for i in i18]
+bi, bc, bu = best_within(inv18, B18['budgetK']); gi, gc, gu = ranked_fill(inv18, B18['budgetK'])
+forced = [i['id'] for i in i18 if i['forced']]
+last = q18[-1]
+for k_, v in dict(budget=B18['budgetK'], bestIds=', '.join(bi), bestCost=bc, bestValue=bu, bestLeft=B18['budgetK'] - bc,
+                  greedyIds=', '.join(gi), greedyCost=gc, greedyValue=gu, gain=bu - gu, forcedIds=', '.join(forced),
+                  greedyDropsForced=', '.join(f for f in forced if f not in gi) or 'none',
+                  unfunded=', '.join(i[0] for i in inv18 if i[0] not in bi), unfundedValue=sum(i[2] for i in inv18 if i[0] not in bi),
+                  planY=sum(q['planK'] for q in q18), spendY=sum(q['runK'] + q['changeK'] for q in q18),
+                  spendPct=c(D(100 * sum(q['runK'] + q['changeK'] for q in q18)) / sum(q['planK'] for q in q18)),
+                  majorsY=sum(q['majors'] for q in q18), fixesY=sum(q['boardFixes'] for q in q18), aiMeasuredY=last['aiMeasuredK'], aiClaimedY=last['aiClaimedK'],
+                  aiGap4=last['aiClaimedK'] - last['aiMeasuredK']).items(): put('b18.' + k_, v)
+for n, q in enumerate(q18, 1):
+    put('b18.avail%d' % n, c(100 - D(100 * q['down']) / (q['days'] * 1440))); put('b18.track%d' % n, c(D(100 * q['onTrack']) / q['programs']))
+    put('b18.chg%d' % n, c(D(100 * q['changeK']) / (q['runK'] + q['changeK']))); put('b18.cpo%d' % n, c(D(q['cloudK']) / q['ordersK']))
+    put('b18.aiPct%d' % n, c(D(100 * q['aiMeasuredK']) / q['aiClaimedK'])); put('b18.down%d' % n, q['down']); put('b18.majors%d' % n, q['majors'])
+    put('b18.fixes%d' % n, q['boardFixes']); put('b18.ai%d' % n, q['aiLive'])
+
 # ---- TMAY: each beat's share of 60 and 75 seconds by word count, stressed beats (RealPage, IBM) weighted 1.5
 words, stressed = [20, 19, 17, 26, 24], {2, 3}
 w = [D(x) * (D('1.5') if i in stressed else 1) for i, x in enumerate(words)]

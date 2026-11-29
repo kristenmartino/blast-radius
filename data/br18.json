@@ -1,0 +1,118 @@
+{
+ "note": "Fictional. Written by tools/make-br18.py for packet BR-18; do not edit by hand.",
+ "quarters": [
+  {
+   "q": "Q1",
+   "days": 90,
+   "down": 410,
+   "majors": 4,
+   "programs": 12,
+   "onTrack": 6,
+   "runK": 5200,
+   "changeK": 2300,
+   "planK": 7600,
+   "ordersK": 820,
+   "cloudK": 410,
+   "boardFixes": 5,
+   "aiLive": 2,
+   "aiMeasuredK": 120,
+   "aiClaimedK": 400
+  },
+  {
+   "q": "Q2",
+   "days": 91,
+   "down": 260,
+   "majors": 3,
+   "programs": 12,
+   "onTrack": 7,
+   "runK": 5150,
+   "changeK": 2450,
+   "planK": 7600,
+   "ordersK": 860,
+   "cloudK": 420,
+   "boardFixes": 4,
+   "aiLive": 3,
+   "aiMeasuredK": 260,
+   "aiClaimedK": 650
+  },
+  {
+   "q": "Q3",
+   "days": 92,
+   "down": 180,
+   "majors": 2,
+   "programs": 12,
+   "onTrack": 9,
+   "runK": 5100,
+   "changeK": 2600,
+   "planK": 7600,
+   "ordersK": 900,
+   "cloudK": 432,
+   "boardFixes": 2,
+   "aiLive": 5,
+   "aiMeasuredK": 540,
+   "aiClaimedK": 900
+  },
+  {
+   "q": "Q4",
+   "days": 92,
+   "down": 95,
+   "majors": 1,
+   "programs": 12,
+   "onTrack": 10,
+   "runK": 5050,
+   "changeK": 2800,
+   "planK": 7600,
+   "ordersK": 980,
+   "cloudK": 445,
+   "boardFixes": 1,
+   "aiLive": 6,
+   "aiMeasuredK": 700,
+   "aiClaimedK": 1100
+  }
+ ],
+ "investments": [
+  {
+   "id": "J-1",
+   "name": "Second-region failover for the order portal",
+   "costK": 450,
+   "valueK": 600,
+   "forced": false
+  },
+  {
+   "id": "J-2",
+   "name": "Warehouse system upgrade (vendor support ends next September)",
+   "costK": 700,
+   "valueK": 650,
+   "forced": true
+  },
+  {
+   "id": "J-3",
+   "name": "Automated data quality checks on the board pack",
+   "costK": 150,
+   "valueK": 260,
+   "forced": false
+  },
+  {
+   "id": "J-4",
+   "name": "Route optimization model into production",
+   "costK": 300,
+   "valueK": 420,
+   "forced": false
+  },
+  {
+   "id": "J-5",
+   "name": "Replace the HR system",
+   "costK": 600,
+   "valueK": 300,
+   "forced": false
+  },
+  {
+   "id": "J-6",
+   "name": "Self-service developer platform",
+   "costK": 400,
+   "valueK": 380,
+   "forced": false
+  }
+ ],
+ "budgetK": 1500
+}
