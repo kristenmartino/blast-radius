@@ -9,7 +9,7 @@ for (const id of ['BRN-10', 'BRN-11']) { const r = B.runs.find(x => x.id === id)
   out += '# ' + id + ' ' + r.title + '\n\n' + r.briefing + '\n\n';
   for (const s of r.steps) { out += '## ' + s.id + ' (' + s.phase + ')\n' + s.stem + '\n' + s.options.map((o, j) => L[j] + '. ' + o).join('\n') + '\n\n'; key[s.id] = L[s.answer]; } }
 fs.writeFileSync(path.join(dir, 'runs.md'), out);
-for (const id of ['BR-19', 'BR-20', 'BR-21', 'BR-22', 'BR-23']) { const p = B.craft.find(x => x.id === id);
+for (const id of ['BR-21', 'BR-22', 'BR-23', 'BR-24', 'BR-25']) { const p = B.craft.find(x => x.id === id);
   fs.writeFileSync(path.join(dir, id.toLowerCase() + '.json'), JSON.stringify({ id, title: p.title, sections: p.sections, checklist: p.stages[0].checklist }, null, 1)); }
 fs.writeFileSync(dir.replace(/\/$/, '') + '-key.json', JSON.stringify(key, null, 1));
 console.log('wrote', dir);

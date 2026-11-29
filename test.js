@@ -86,8 +86,8 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
       '#lesson-bd-1', '#lesson-bd-2', '#lesson-bd-3', '#lesson-bd-4', '#lesson-bd-5', '#lesson-bd-6', '#lesson-pc-1', '#lesson-pc-2', '#lesson-pc-3', '#lesson-pc-4', '#lesson-pc-5', '#lesson-pc-6',
       '#lesson-bv-1', '#lesson-bv-2', '#lesson-bv-3', '#lesson-bv-4', '#lesson-bv-5', '#lesson-bv-6', '#packet-br-17', '#packet-br-18', '#stage-br-17-1', '#stage-br-17-2', '#stage-br-17-3', '#stage-br-17-4',
       '#stage-br-18-1', '#stage-br-18-2', '#stage-br-18-3', '#stage-br-18-4', '#rp-brl-15', '#rp-brl-16', '#rp-brl-17',
-      // Phase 5b: BRN-10, BRN-11, the five case interviews
-      '#run-brn-10', '#run-brn-11', '#packet-br-19', '#packet-br-20', '#packet-br-21', '#packet-br-22', '#packet-br-23', '#stage-br-19-1', '#stage-br-20-1', '#stage-br-21-1', '#stage-br-22-1', '#stage-br-23-1']) {
+      // Phase 5b: BRN-10, BRN-11, the five case interviews (BR-21..25)
+      '#run-brn-10', '#run-brn-11', '#packet-br-21', '#packet-br-22', '#packet-br-23', '#packet-br-24', '#packet-br-25', '#stage-br-21-1', '#stage-br-22-1', '#stage-br-23-1', '#stage-br-24-1', '#stage-br-25-1']) {
       await page.goto(URL + h); await page.waitForTimeout(150); await fit(page, tag + ' ' + h);
     }
     await page.goto(URL + '#lesson-om-3'); await page.waitForSelector('[data-act="check-pick"]');
@@ -564,8 +564,8 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
         }
       }
     }
-    // ---- Phase 5b: BRN-10 (every lane), BRN-11 (AI lane), case interviews BR-19..23, AI TMAY held back
-    for (const [ln, cs] of [['cio', 'br-19'], ['ai-leadership', 'br-20'], ['data-leadership', 'br-21'], ['cto', 'br-22'], ['ciso', 'br-23']]) {
+    // ---- Phase 5b: BRN-10 (every lane), BRN-11 (AI lane), case interviews BR-21..25, AI TMAY held back
+    for (const [ln, cs] of [['cio', 'br-21'], ['ai-leadership', 'br-22'], ['data-leadership', 'br-23'], ['cto', 'br-24'], ['ciso', 'br-25']]) {
       await page.goto(URL + '#lane-' + ln); await page.waitForSelector('.secrow');
       ok(await page.locator('#' + ln + '-opmodel-sim a[href="#run-brn-10"]').count() === 1 && await page.locator('#' + ln + '-cases a[href="#packet-' + cs + '"]').count() === 1, ln + ' lane lists BRN-10 and its case interview ' + cs.toUpperCase());
       ok(await page.locator('#' + ln + '-cases .cchip.draft').count() === 1 && await page.locator('#' + ln + '-opmodel-sim .cchip.draft').count() === 1, ln + ' lane: BRN-10 and the case carry Draft labels');
@@ -593,7 +593,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
       const m = /predictability\s*(\d+(\.\d)?)%/i.exec(await page.locator('main').textContent());
       ok(m && +m[1] < 100, id + ': ' + label + ' lowers predictability (' + (m && m[1]) + '%)');
     }
-    { const t = ['BR-19', 'BR-20', 'BR-21', 'BR-22', 'BR-23'].map(id => pk(id));
+    { const t = ['BR-21', 'BR-22', 'BR-23', 'BR-24', 'BR-25'].map(id => pk(id));
       ok(t.every(p => p.stages.length === 1 && p.status === 'Draft' && !/\{\{|NaN|undefined/.test(JSON.stringify(p.sections))), 'case interviews: one stage each, Draft, filled');
       ok(t[0].stages[0].checklist[0] === 'Computes $5,300k found and $4,700k left: 31.33% of the change budget', 'BR-19 checklist filled from the math module'); }
     { const b17 = pk('BR-17'), t17 = JSON.stringify(b17.sections), b18 = pk('BR-18'), t18 = JSON.stringify(b18.sections);

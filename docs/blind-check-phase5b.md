@@ -1,6 +1,6 @@
 # Phase 5b checks (Nov 29, 2026)
 
-Scope: simulations BRN-10 (operating model under growth, listed in every lane) and BRN-11 (AI portfolio over eight quarters, AI leadership); case interviews BR-19..23 (one per lane, section `cases`); AI leadership TMAY (`content/tmay-ai.js`, hidden). Export: `node tools/export-blind-5b.js <dir>`.
+Scope: simulations BRN-10 (operating model under growth, listed in every lane) and BRN-11 (AI portfolio over eight quarters, AI leadership); case interviews BR-21..25 (written as BR-19..23; renumbered Nov 29 because the Academy session published BR-19 and BR-20 first) (one per lane, section `cases`); AI leadership TMAY (`content/tmay-ai.js`, hidden). Export: `node tools/export-blind-5b.js <dir>`.
 
 ## Sources
 No new sources. The runs and cases point to lessons already sourced (bd, ec, as, rk, ts, ed, sp). Their models, companies and figures are invented and say so. A separate fact-check pass was not run, because nothing new is cited.
@@ -25,12 +25,12 @@ No new sources. The runs and cases point to lessons already sourced (bd, ec, as,
     - Fixed: the briefing now says the cost applies under any model, and that the switching charge is taken on the value delivered before costs.
     - With that reading, its figures reconcile with both math modules: $8,180k − $50k = $8,130k, and $7,980k − $50k = $7,930k.
   - **BRN-10 option D.** It now says "in quarter 5" (the reviewer read "when the sixth unit joins" as a later quarter).
-  - **BR-20.** It compared confirmed value on live uses with claimed value on pilots as one ratio, and gave no goals to answer against.
+  - **BR-22 (then BR-20).** It compared confirmed value on live uses with claimed value on pilots as one ratio, and gave no goals to answer against.
     - Fixed: the packet now gives the board's January goals ($1,000k confirmed value; underwriting data ready within two years).
     - The 30% ratio is gone, and the checklist treats the pilots' claims as unconfirmed.
-  - **BR-19.** The checklist now says "of the change budget".
-  - **BR-22.** The packet now gives the team's throughput (about 30 items a quarter), so the "dates from throughput" line can be reached.
+  - **BR-21 (then BR-19).** The checklist now says "of the change budget".
+  - **BR-24 (then BR-22).** The packet now gives the team's throughput (about 30 items a quarter), so the "dates from throughput" line can be reached.
   - **Answered, no change:**
     - BR-11-04 option A names its method alongside the set.
     - BRN-11-06's saving is shown in the explanation, not the stem.
-    - BR-21's success measure is the learner's design.
+    - BR-23's (then BR-21's) success measure is the learner's design.
