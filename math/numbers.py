@@ -252,6 +252,31 @@ for kk, v in list(grp.items()) + list(hrs.items()) + [('staff', n), ('champs', 6
               ('total', tt), ('perHead', c(tt / n)), ('timeSharePct', float(r1(tc / tt * 100)))]:
     put('b10.' + kk, v)
 
+# ---- BR-17: train-the-trainer. Office and manager learners in groups of up to 15, frontline crews of up to 10;
+# 6 hours of champion training, each session 1.5 hours to run plus 1 hour to prepare; 12-hour allowance; observe 10% of sessions
+ch = 60; offc = 360 + 1900; frnt = 700
+s_off = -(-offc // 15); s_fr = -(-frnt // 10); ses = s_off + s_fr
+per = D('1.5') + 1
+lmax = -(-ses // ch); at_max = ses - ch * (lmax - 1)
+h_max = 6 + lmax * per; h_less = 6 + (lmax - 1) * per
+ch_h = ch * 6 + ses * per
+hr_s = -(-(offc + frnt) // 25); hr_l = -(-hr_s // ch)
+obs = -(-ses * 10 // 100)
+for kk, v in [('champs', ch), ('office', offc), ('front', frnt), ('gOffice', 15), ('gFront', 10), ('ttt', 6), ('len', D('1.5')), ('prep', 1), ('allow', 12),
+              ('rate', 50), ('obsPct', 10), ('hrGroup', 25), ('learners', offc + frnt), ('sOffice', s_off), ('sFront', s_fr), ('sessions', ses),
+              ('loadMax', lmax), ('atMax', at_max), ('atLess', ch - at_max), ('hMax', h_max), ('hLess', h_less), ('gapMax', h_max - 12),
+              ('champHours', ch_h), ('allowTotal', ch * 12), ('overTotal', ch_h - ch * 12), ('cost', c(ch_h * 50)), ('observe', obs),
+              ('obsHours', obs * D('1.5')), ('hrSessions', hr_s), ('hrLoad', hr_l), ('hrHours', 6 + hr_l * per)]:
+    put('b17.' + kk, v)
+
+# ---- BR-18: four organisations; hours = people x hours each; cost = paid hours x hourly rate (volunteers and students unpaid)
+for kk, v in [('sbStaff', 40), ('sbH', 3), ('sbRate', 28), ('sbHours', 40 * 3), ('sbCost', c(40 * 3 * 28)),
+              ('npStaff', 120), ('npHStaff', 3), ('npVols', 400), ('npHVol', D('0.5')), ('npRate', 32), ('npStaffHours', 360), ('npVolHours', 400 * D('0.5')),
+              ('npHours', 360 + 400 * D('0.5')), ('npCost', c(360 * 32)),
+              ('unFac', 600), ('unHFac', 4), ('unStu', 8000), ('unHStu', 1), ('unFacHours', 2400), ('unStuHours', 8000), ('unHours', 10400),
+              ('agStaff', 85), ('agH', 3), ('agRate', 60), ('agHours', 255), ('agCost', c(255 * 60))]:
+    put('b18.' + kk, v)
+
 # ---- BR-11: Tamsin Mutual's inventory and contracts
 B11 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'br11.json')))
 tl, ct = B11['tools'], {x['id']: x for x in B11['contracts']}
