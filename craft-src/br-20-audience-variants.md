@@ -27,10 +27,10 @@ BR-10 built an AI literacy program for a 3,000-person utility: training tiers by
 
 Hand back four stages, one per client. In each, give the audiences and what each can do afterwards in terms of the four competencies; the one rule or practice this client needs that BR-10 did not have; the learning hours, and the cost of paid time where there is a rate; and one measure that would show the program worked.
 
-1. Harrow Lane Supply.
-2. Northfield Food Network.
-3. Calder State University.
-4. Ostrander & Vale.
+1. Harrow Lane Supply: the audiences and what each can do afterwards in terms of the four competencies; the one rule or practice this client needs that BR-10 did not have; the learning hours and the cost of paid time; one measure that would show the program worked.
+2. Northfield Food Network: the audiences and what each can do afterwards in terms of the four competencies; the one rule or practice this client needs that BR-10 did not have; the learning hours and the cost of paid staff time; one measure that would show the program worked.
+3. Calder State University: the audiences and what each can do afterwards in terms of the four competencies; the one rule or practice this client needs that BR-10 did not have; the learning hours (no rate is given, so no cost); one measure that would show the program worked.
+4. Ostrander & Vale: the audiences and what each can do afterwards in terms of the four competencies; the one rule or practice this client needs that BR-10 did not have; the learning hours and the cost of paid time; one measure that would show the program worked.
 
 Planted: each client's worry maps to one competency it most needs: customer promises to Diligence and Discernment (Harrow Lane), sensitive records to Delegation and Diligence (Northfield), cheating to Delegation and Diligence (Calder), client contracts and authorship to Delegation and Diligence (Ostrander & Vale).
 
