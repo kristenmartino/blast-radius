@@ -619,7 +619,9 @@ for k_, v in dict(lic=3000, price=30, annual=3000 * 30 * 12, active=1620, active
                   inactiveYear=1380 * 30 * 12, claimedH=6, measuredH=D('1.5')).items(): put('rp15.' + k_, v)
 
 B17 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'br17.json')))
-tl17 = B17['tools']; uq = [x for x in tl17 if x['dupOf'] == '']; dp = [x for x in tl17 if x['dupOf'] != '']
+tl17 = B17['tools']; dp = [x for x in tl17 if x['dupOf'] != '']
+RANK17 = {'Public': 0, 'Internal': 1, 'Confidential': 2, 'Personal': 3}
+uq = [dict(x, data=max([x['data']] + [d['data'] for d in dp if d['dupOf'] == x['id']], key=RANK17.get)) for x in tl17 if x['dupOf'] == '']
 def tier17(x):
     if x['data'] == 'Personal':
         return 'High' if x['decides'] or x['trains'] in ('Yes', 'Unknown') else 'Medium'

@@ -27,7 +27,7 @@ You are the new AI Governance Lead at Fenwick & Sloane (fictional), a profession
 - **High:** touches Personal data, and either decides about people or the vendor may train on the data (or nobody knows whether it may).
 - **Medium:** touches Personal or Confidential data and is not High.
 - **Low:** touches Public or Internal data only.
-- Entries that are the same tool bought twice are merged before counting.
+- Entries that are the same tool bought twice are merged before counting; the merged tool takes the most sensitive data of its entries.
 
 ### Task
 
@@ -38,7 +38,7 @@ Hand back four stages.
 3. Give the remediation plan for the High tier and the other urgent items: for each, the action, the owner and the date.
 4. Write the note to the CEO (under 150 words) on why Legal's ban will not work and what you propose instead.
 
-Planted: two tools bought twice; three tools that decide about people; vendors that may train on client data; a ban that would also stop the approved tools {{b17.approvedUsers}} people use; a 2019 policy that never mentions AI.
+Planted: two tools bought twice, one of them used with more sensitive data than the original; three tools that decide about people; vendors that may train on client data; a ban that would also stop the approved tools {{b17.approvedUsers}} people use; a 2019 policy that never mentions AI.
 
 ## Key
 
@@ -59,7 +59,7 @@ Planted: two tools bought twice; three tools that decide about people; vendors t
 
 ### Stage 1
 
-- Merge A-11 into A-01 and A-13 into A-03: {{b17.unique}} tools, {{$b17.dupK}}k a year duplicated.
+- Merge A-11 into A-01 and A-13 into A-03: {{b17.unique}} tools, {{$b17.dupK}}k a year duplicated. A-01 now carries Sales’s Confidential data, so it moves from Low to Medium.
 - High ({{b17.high}}): {{b17.highIds}}. Medium ({{b17.med}}): {{b17.medIds}}. Low ({{b17.low}}): {{b17.lowIds}}.
 - No owner: {{b17.noOwnerIds}}. Vendor may train: {{b17.trainsYesIds}}; unknown: {{b17.trainsUnkIds}}.
 

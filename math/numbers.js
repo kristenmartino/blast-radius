@@ -549,7 +549,9 @@ function compute() {
     N.rp15 = { lic, price, annual: lic * price * 12, active, activePct: r2(100 * active / lic), inactive: lic - active, inactiveYear: (lic - active) * price * 12, claimedH: 6, measuredH: 1.5 }; }
   { // BR-17 AI inventory (data in data/br17.json). Tier rule: High = Personal data and (decides about people, or the vendor may
     // train on it or that is unknown); Medium = Personal or Confidential otherwise; Low = Public or Internal only. Duplicates merged.
-    const D = require('../data/br17.json'), T = D.tools, U = T.filter(x => !x.dupOf), dup = T.filter(x => x.dupOf);
+    const D = require('../data/br17.json'), T = D.tools, dup = T.filter(x => x.dupOf), RANK = ['Public', 'Internal', 'Confidential', 'Personal'];
+    // A merged tool takes the most sensitive data of its entries (rule stated in the packet; blind check Nov 28).
+    const U = T.filter(x => !x.dupOf).map(x => Object.assign({}, x, { data: [x].concat(dup.filter(d => d.dupOf === x.id)).map(e => e.data).sort((a, b) => RANK.indexOf(b) - RANK.indexOf(a))[0] }));
     const ids = L => L.map(x => x.id).join(', '), sum = (L, f) => L.reduce((a, x) => a + f(x), 0);
     const tier = x => x.data === 'Personal' && (x.decides || x.trains !== 'No') ? 'High' : (x.data === 'Personal' || x.data === 'Confidential') ? 'Medium' : 'Low';
     const hi = U.filter(x => tier(x) === 'High'), md = U.filter(x => tier(x) === 'Medium'), lo = U.filter(x => tier(x) === 'Low');
