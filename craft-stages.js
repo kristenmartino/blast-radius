@@ -133,5 +133,25 @@ module.exports = [
       { id: 'BR-18.2', level: 'vp', title: 'The one-page briefing', parts: [2], model: ['Stage 2'], checklist: ['Where we stand and which way we are moving', 'Names the warehouse support deadline as a top risk', 'Reports AI value as measured, with the gap to claimed', 'Lists the decisions asked for', 'Fits on one page', FACTS] },
       { id: 'BR-18.3', level: 'c-level', title: 'The funding ask', parts: [3], model: ['Stage 3', 'Funding ask'], checklist: ['{{b18.bestIds}} for ${{b18.bestCost}}k, ${{b18.bestValue}}k of value', 'Checks every combination within ${{b18.budget}}k', 'Notes that funding down a ranked list drops {{b18.greedyDropsForced}}', 'Names {{b18.unfunded}} for the board to accept or fund', FACTS] },
       { id: 'BR-18.4', level: 'c-level', title: '"Are we behind on AI?"', parts: [4], model: ['Stage 4'], checklist: ['Answers against the company’s own goals', 'Uses measured value (${{b18.aiMeasuredY}}k), not claimed', 'Says what comes next', 'Stays under 100 words', FACTS] }
+    ] },
+  { id: 'BR-19', file: 'br-19-case-budget-cut.md', status: 'Draft', lane: 'cio', section: 'cases', levels: ['vp', 'c-level'], kind: 'Case interview', title: 'Case interview: cut the tech budget 20%', role: 'CIO',
+    stages: [
+      { id: 'BR-19.1', level: 'c-level', title: 'Your answer', parts: [1], model: ['Stage 1', 'Figures'], checklist: ['Computes ${{cs.found}}k found and ${{cs.fromChg}}k ({{cs.fromChgPct}}% of change) left', 'Protects the ERP upgrade and says why', 'Offers options with consequences and recommends one', 'Asks the CEO to decide and record the risks', 'Stays under 300 words', FACTS] }
+    ] },
+  { id: 'BR-20', file: 'br-20-case-behind-on-ai.md', status: 'Draft', lane: 'ai-leadership', section: 'cases', levels: ['vp', 'c-level'], kind: 'Case interview', title: 'Case interview: are we behind on AI?', role: 'Chief AI Officer',
+    stages: [
+      { id: 'BR-20.1', level: 'c-level', title: 'Your answer', parts: [1], model: ['Stage 1', 'Figures'], checklist: ['Answers against the company’s own goals', 'Uses measured value (${{cs.aiMeas}}k, {{cs.aiPct}}% of claimed)', 'Names the data foundation as the constraint', 'Says what it would not do', 'Stays under 250 words', FACTS] }
+    ] },
+  { id: 'BR-21', file: 'br-21-case-trust-numbers.md', status: 'Draft', lane: 'data-leadership', section: 'cases', levels: ['vp', 'c-level'], kind: 'Case interview', title: 'Case interview: nobody trusts the numbers', role: 'Chief Data Officer',
+    stages: [
+      { id: 'BR-21.1', level: 'c-level', title: 'Your answer', parts: [1], model: ['Stage 1', 'Figures'], checklist: ['Explains the three definitions (recognized, bookings, billed)', 'Names one owner and one certified number', 'Adds a reconciliation check before the pack goes out', 'Says how the board will know it is fixed', 'Stays under 300 words', FACTS] }
+    ] },
+  { id: 'BR-22', file: 'br-22-case-platform-falling-over.md', status: 'Draft', lane: 'cto', section: 'cases', levels: ['vp', 'c-level'], kind: 'Case interview', title: 'Case interview: the platform is falling over and the roadmap is full', role: 'CTO',
+    stages: [
+      { id: 'BR-22.1', level: 'c-level', title: 'Your answer', parts: [1], model: ['Stage 1', 'Figures'], checklist: ['Uses the error budget ({{cs.overX}} times over) to freeze changes', 'Protects the contractual launch', 'Asks the CEO to agree what slips, ranked by value', 'Tells customers with throughput-based dates', 'Stays under 300 words', FACTS] }
+    ] },
+  { id: 'BR-23', file: 'br-23-case-peer-breach.md', status: 'Draft', lane: 'ciso', section: 'cases', levels: ['vp', 'c-level'], kind: 'Case interview', title: 'Case interview: after a peer’s breach', role: 'CISO',
+    stages: [
+      { id: 'BR-23.1', level: 'c-level', title: 'Your answer', parts: [1], model: ['Stage 1', 'Figures'], checklist: ['Says honestly that it could happen, citing the VPN flaw', 'Patches or isolates, checks logs, closes the {{cs.adminGap}}-admin MFA gap', 'Changes the program: owner, time limit, exceptions', 'Says what it will report next quarter', 'Stays under 250 words', FACTS] }
     ] }
 ];

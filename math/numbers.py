@@ -659,6 +659,48 @@ for n, q in enumerate(q18, 1):
     put('b18.aiPct%d' % n, c(D(100 * q['aiMeasuredK']) / q['aiClaimedK'])); put('b18.down%d' % n, q['down']); put('b18.majors%d' % n, q['majors'])
     put('b18.fixes%d' % n, q['boardFixes']); put('b18.ai%d' % n, q['aiLive'])
 
+# ---- Phase 5b: BRN-10 operating model under growth, BRN-11 AI portfolio (written from the briefings' stated models)
+import itertools
+og_n = [3, 4, 4, 5, 6, 6, 7, 8]
+def og_cap(m, u): return 52 if m == 'C' else (20 + 7 * u if m == 'H' else 10 * u)
+def og_q(m, u, sw):
+    d = 10 * u; dl = min(d, og_cap(m, u)); g = D(20 * dl)
+    v = g - (40 if m == 'H' else 0) - (25 * (u - 1) if m == 'F' else 0) - 10 * (d - dl)
+    return v - g * D('0.3') if sw else v
+def og_total(seq): return sum(og_q(m, og_n[i], i > 0 and m != seq[i - 1]) for i, m in enumerate(seq))
+og_best, og_bv, og_cnt = None, None, 0
+for seq in itertools.product('CHF', repeat=8):
+    og_cnt += 1; v = og_total(seq)
+    if og_bv is None or v > og_bv: og_bv, og_best = v, ''.join(seq)
+og_dem = sum(200 * u for u in og_n)
+for k_, v in dict(n1=3, n8=8, nList=', '.join(map(str, og_n)), req=10, val=20, demand=og_dem, seqCount=og_cnt, best=og_best, bestV=c(og_bv),
+                  allC=c(og_total('C' * 8)), allH=c(og_total('H' * 8)), allF=c(og_total('F' * 8)), sw5=c(og_total('CCCCHHHH')),
+                  capC=52, capH8=og_cap('H', 8), unmet8C=28, shadow8C=280, dup8F=175, gainH8=c(og_q('H', 8, False) - og_q('C', 8, False)), swPct=30,
+                  q5C=c(og_q('C', 6, False)), q5H=c(og_q('H', 6, False)), q5Hsw=c(og_q('H', 6, True)), crmA=90, crmB=70, crmOne=120, crmSave=40, startK=600).items(): put('og.' + k_, v)
+for k_, v in dict(best=c(og_bv), demand=og_dem, allC=c(og_total('C' * 8)), allH=c(og_total('H' * 8)), allF=c(og_total('F' * 8))).items(): put('og.pv.' + k_, v)
+
+apU = [('U-1', 420, 600, 90, 250, True), ('U-2', 260, 500, 60, 150, True), ('U-3', 510, 700, 140, 400, True),
+       ('U-4', 180, 650, 70, 300, False), ('U-5', 300, 450, 120, 100, True), ('U-6', 220, 300, 40, 200, True)]
+apE = [(u[0], u[4], u[1] - u[3]) for u in apU if u[5]]
+abi, abc, abn = best_within(apE, 700)
+def ap_net(ids): return sum(u[1] - u[3] for u in apU if u[0] in ids)
+def ap_cl(ids): return sum(u[2] - u[3] for u in apU if u[0] in ids)
+def ap_cost(ids): return sum(u[4] for u in apU if u[0] in ids)
+apC, apM, apA = ['U-3', 'U-4'], ['U-1', 'U-3'], [u[0] for u in apU if u[5]]
+mT, cT = sum(u[1] for u in apU), sum(u[2] for u in apU)
+for k_, v in dict(budget=700, bestIds=', '.join(abi), bestCost=abc, bestNet=abn, left=700 - abc, claimIds='U-3, U-4', claimCost=ap_cost(apC), claimPlan=ap_cl(apC), claimNet=ap_net(apC),
+                  measIds='U-1, U-3', measCost=ap_cost(apM), measPlan=ap_cl(apM), measNet=ap_net(apM), allCost=ap_cost(apA), allIds=', '.join(apA), u4meas=180, u4claim=650,
+                  claimTotal=cT, measTotal=mT, measPct=c(D(100 * mT) / cT), tasksQ=1500000, cNow=D('0.012'), cNew=D('0.004'), save=c(D(1500000 * 4) * D('0.008') / 1000),
+                  startK=300, ideas=40, pilots=6).items(): put('ap.' + k_, v)
+for u in apU:
+    k = u[0][2:]; put('ap.net' + k, u[1] - u[3]); put('ap.meas' + k, u[1]); put('ap.claim' + k, u[2]); put('ap.run' + k, u[3]); put('ap.scale' + k, u[4])
+
+# ---- Phase 5b case interviews
+for k_, v in dict(bud=50000, runPct=70, run=35000, chg=15000, cut=10000, idle=2100, dup=1400, cloud=1800, found=5300, fromChg=4700, fromChgPct=c(D(470000) / 15000),
+                  aiLive=3, aiMeas=1200, aiPilots=9, aiClaim=4000, aiPct=c(D(120000) / 4000), fin=D('412.6'), sal=D('431.0'), bi=D('418.2'),
+                  salGap=c(D('431.0') - D('412.6')), biGap=c(D('418.2') - D('412.6')), salGapPct=c(100 * (D('431.0') - D('412.6')) / D('412.6')),
+                  p1=9, budgetMin=D('21.6'), spentMin=D('64.8'), overX=c(D('64.8') / D('21.6')), roadmapPct=100, kevOpen=2, kevDays=14, adminMfaPct=88, admins=150, adminGap=18).items(): put('cs.' + k_, v)
+
 # ---- TMAY: each beat's share of 60 and 75 seconds by word count, stressed beats (RealPage, IBM) weighted 1.5
 words, stressed = [20, 19, 17, 26, 24], {2, 3}
 w = [D(x) * (D('1.5') if i in stressed else 1) for i, x in enumerate(words)]

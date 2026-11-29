@@ -582,6 +582,59 @@ function compute() {
       N.b18['aiPct' + k] = r2(100 * q.aiMeasuredK / q.aiClaimedK); N.b18['down' + k] = q.down; N.b18['majors' + k] = q.majors;
       N.b18['fixes' + k] = q.boardFixes; N.b18['ai' + k] = q.aiLive; }); }
 
+  // ---------------------------------------------------------------- Phase 5b: BRN-10 operating model under growth (og), BRN-11 AI portfolio (ap)
+  { // BRN-10 model (invented, stated in the briefing). $k a quarter. Units per quarter; each sends 10 requests worth $20k when delivered.
+    // C central: capacity 52, unmet requests become shadow tools costing $10k each. H hub-and-spoke: capacity 20 + 7 per unit, $40k
+    // coordination. F federated: capacity meets demand, each unit beyond the first runs duplicate tools at $25k. Switching model costs
+    // 30% of that quarter's delivered value. The best sequence is found by checking all 3^8 sequences.
+    const n = [3, 4, 4, 5, 6, 6, 7, 8], REQ = 10, VAL = 20, SH = 10, SW = 0.3;
+    const cap = (m, u) => m === 'C' ? 52 : m === 'H' ? 20 + 7 * u : REQ * u;
+    const qv = (m, u, sw) => { const d = REQ * u, del = Math.min(d, cap(m, u)), gross = VAL * del;
+      return gross - (m === 'H' ? 40 : 0) - (m === 'F' ? 25 * (u - 1) : 0) - SH * (d - del) - (sw ? SW * gross : 0); };
+    const total = seq => seq.reduce((a, m, i) => a + qv(m, n[i], i > 0 && m !== seq[i - 1]), 0);
+    let best = null, bestV = -Infinity, count = 0;
+    for (let k = 0; k < 6561; k++) { let x = k; const s = []; for (let i = 0; i < 8; i++) { s.push('CHF'[x % 3]); x = Math.floor(x / 3); }
+      count++; const v = total(s); if (v > bestV + 1e-9) { bestV = v; best = s.join(''); } }
+    const demand = n.reduce((a, u) => a + VAL * REQ * u, 0), allC = total('CCCCCCCC'.split('')), allH = total('HHHHHHHH'.split('')), allF = total('FFFFFFFF'.split(''));
+    const sw5 = total('CCCCHHHH'.split(''));
+    const unmet8C = REQ * 8 - 52, dup8F = 25 * 7;
+    // Q3 duplicate CRM ($k a year): two contracts consolidated into one.
+    const crmA = 90, crmB = 70, crmOne = 120;
+    N.og = { n1: n[0], n8: n[7], nList: n.join(', '), req: REQ, val: VAL, demand, seqCount: count, best, bestV: r2(bestV), allC: r2(allC), allH: r2(allH), allF: r2(allF), sw5: r2(sw5),
+      capC: 52, capH8: cap('H', 8), unmet8C, shadow8C: SH * unmet8C, dup8F, gainH8: r2(qv('H', 8, false) - qv('C', 8, false)), swPct: SW * 100,
+      q5C: r2(qv('C', 6, false)), q5H: r2(qv('H', 6, false)), q5Hsw: r2(qv('H', 6, true)),
+      crmA, crmB, crmOne, crmSave: crmA + crmB - crmOne, startK: VAL * REQ * n[0],
+      pv: { best: r2(bestV), demand, allC: r2(allC), allH: r2(allH), allF: r2(allF) } }; }
+  { // BRN-11 AI portfolio ($k a year). Pilots with measured and claimed value, run cost, one-off cost to scale, and whether the
+    // exit criteria agreed before the pilot were met. Scale budget $700k. Best set by checking every combination of eligible pilots.
+    const U = [
+      { id: 'U-1', name: 'Claims document intake', meas: 420, claim: 600, run: 90, scale: 250, pass: true },
+      { id: 'U-2', name: 'Customer email drafting', meas: 260, claim: 500, run: 60, scale: 150, pass: true },
+      { id: 'U-3', name: 'Fraud triage assistant', meas: 510, claim: 700, run: 140, scale: 400, pass: true },
+      { id: 'U-4', name: 'Underwriting summaries', meas: 180, claim: 650, run: 70, scale: 300, pass: false },
+      { id: 'U-5', name: 'Code assistant for IT', meas: 300, claim: 450, run: 120, scale: 100, pass: true },
+      { id: 'U-6', name: 'Call summarization', meas: 220, claim: 300, run: 40, scale: 200, pass: true }];
+    const budget = 700, el = U.filter(u => u.pass), items = el.map(u => ({ id: u.id, cost: u.scale, cut: u.meas - u.run })), b = bestSet(items, budget);
+    const net = ids => U.filter(u => ids.includes(u.id)).reduce((a, u) => a + u.meas - u.run, 0), claimNet = ids => U.filter(u => ids.includes(u.id)).reduce((a, u) => a + u.claim - u.run, 0);
+    const cost = ids => U.filter(u => ids.includes(u.id)).reduce((a, u) => a + u.scale, 0);
+    const byClaim = ['U-3', 'U-4'], byMeas = ['U-1', 'U-3'], allPass = el.map(u => u.id);
+    const tasksQ = 1500000, cNow = 0.012, cNew = 0.004, save = Math.round(tasksQ * 4 * (cNow - cNew)) / 1000;
+    N.ap = { budget, bestIds: b.ids.join(', '), bestCost: b.cost, bestNet: b.cut, left: budget - b.cost,
+      claimIds: byClaim.join(', '), claimCost: cost(byClaim), claimPlan: claimNet(byClaim), claimNet: net(byClaim),
+      measIds: byMeas.join(', '), measCost: cost(byMeas), measPlan: claimNet(byMeas), measNet: net(byMeas), allCost: cost(allPass), allIds: allPass.join(', '),
+      u4meas: 180, u4claim: 650, claimTotal: U.reduce((a, u) => a + u.claim, 0), measTotal: U.reduce((a, u) => a + u.meas, 0),
+      measPct: r2(100 * U.reduce((a, u) => a + u.meas, 0) / U.reduce((a, u) => a + u.claim, 0)),
+      tasksQ, cNow, cNew, save, startK: 300, ideas: 40, pilots: U.length };
+    U.forEach(u => { const k = u.id.slice(2); Object.assign(N.ap, { ['net' + k]: u.meas - u.run, ['meas' + k]: u.meas, ['claim' + k]: u.claim, ['run' + k]: u.run, ['scale' + k]: u.scale }); }); }
+
+  { // Phase 5b case interviews BR-19..23 (figures in $k unless stated)
+    const bud = 50000, run = bud * 0.7, chg = bud - run, cut = bud * 0.2, idle = 2100, dup = 1400, cloud = 1800, found = idle + dup + cloud;
+    const fin = 412.6, sal = 431.0, bi = 418.2;
+    N.cs = { bud, runPct: 70, run, chg, cut, idle, dup, cloud, found, fromChg: cut - found, fromChgPct: r2(100 * (cut - found) / chg),
+      aiLive: 3, aiMeas: 1200, aiPilots: 9, aiClaim: 4000, aiPct: r2(100 * 1200 / 4000),
+      fin, sal, bi, salGap: r2(sal - fin), biGap: r2(bi - fin), salGapPct: r2(100 * (sal - fin) / fin),
+      p1: 9, budgetMin: 21.6, spentMin: 64.8, overX: r2(64.8 / 21.6), roadmapPct: 100,
+      kevOpen: 2, kevDays: 14, adminMfaPct: 88, admins: 150, adminGap: Math.round(150 * 12 / 100) }; }
   // ---------------------------------------------------------------- TMAY budgets (word counts of the bank's career introduction)
   const W = [20, 19, 17, 26, 24], stress = [3, 2];
   const wt = W.map((w, i) => w * (stress.indexOf(i) !== -1 ? 1.5 : 1)), sw = wt.reduce((a, b) => a + b, 0);

@@ -858,6 +858,189 @@ runs.push({
   ]
 });
 
+// ---------------------------------------------------------------- Phase 5b (approved Nov 28; Draft)
+// BRN-10: operating model under growth, eight quarters (shared; listed in every lane). Value is $k of requested technology
+// value: planned = what you commit to the business units, actual = what is delivered net of overheads. The model is invented
+// and stated in the briefing; the best sequence of models is found by checking all 3^8 sequences in both math modules.
+const OG = N.og, OGP = N.og.pv;
+runs.push({
+  id: 'BRN-10', status: 'Draft', lane: 'cio', alsoIn: ['ai-leadership', 'data-leadership', 'cto', 'ciso'], section: 'opmodel-sim', levels: ['vp', 'c-level'],
+  title: 'Operating model under growth, eight quarters', role: 'Chief Information Officer',
+  blurb: 'Eight quarterly decisions as a holding company grows from three business units to eight: the operating model, intake, duplicate tools, shadow AI, an acquired IT team, standards, funding and the board report. Figures are computed in code from a stated model; the company is fictional.',
+  briefing: t('You lead technology for Halbrook Holdings (fictional), which owns {{og.n1}} business units and plans acquisitions: {{og.nList}} units across the next eight quarters. A simple model, invented for this exercise, stands in for the organization. Each unit sends {{og.req}} requests a quarter, each worth {{$og.val}}k when delivered. Central: one team delivers up to {{og.capC}} a quarter, and each unmet request becomes a shadow tool costing $10k in risk and rework. Hub-and-spoke: a central platform plus a small team in each unit delivers up to 20 plus 7 per unit, and coordination costs $40k a quarter. Federated: each unit serves itself, so capacity meets demand, but every unit beyond the first runs duplicate tools costing $25k a quarter. Changing model costs {{og.swPct}}% of that quarter’s delivered value. Last quarter you delivered {{$og.startK}}k.'),
+  meters: ['speed', 'cost', 'control', 'trust'],
+  meterLabels: { speed: 'Delivery speed', cost: 'Cost discipline', control: 'Control and risk', trust: 'Business-unit trust' },
+  start: { planned: OG.startK, actual: OG.startK },
+  predNote: 'Here predictability is value delivered ÷ value you committed to the business units.',
+  endLabel: 'See the result',
+  steps: [
+    { id: 'BRN-10-01', phase: 'Quarter 1',
+      stem: t('The board asks which operating model you will run as Halbrook grows from {{og.n1}} units to {{og.n8}}. Under the briefing’s model, which plan delivers the most value over the eight quarters?'),
+      options: ['Central throughout: one team, one backlog, strict standards', 'Hub-and-spoke from the first quarter, held as units are added', 'Federated throughout: each unit runs its own technology', 'Central for now, switching to hub-and-spoke when the sixth unit joins'],
+      answer: 1,
+      whyNot: { 0: t('Capacity stays at {{og.capC}} while demand reaches {{og.unmet8C}} more than that by the last quarter: {{$og.allC}}k delivered against {{$og.demand}}k requested.'), 2: t('No queue, but duplicate tools reach {{$og.dup8F}}k a quarter at eight units: {{$og.allF}}k in all.'), 3: t('Waiting avoids coordination cost early, but the switch costs {{og.swPct}}% of a quarter’s value: {{$og.sw5}}k in all.') },
+      effects: eff({ control: 10, speed: -15, trust: -10 }, { speed: 10, control: 5, trust: 10 }, { speed: 10, cost: -15, control: -15 }, { control: 5, cost: -5 }),
+      pv: { 0: { planned: OGP.demand, actual: OGP.allC }, 1: { planned: OGP.best, actual: OGP.best }, 2: { planned: OGP.demand, actual: OGP.allF }, 3: { planned: OGP.demand, actual: N.og.sw5 } },
+      sets: { 0: 'central' },
+      why: t('Checking all {{og.seqCount}} sequences of the three models found hub-and-spoke from the start best: {{$og.bestV}}k against {{$og.demand}}k requested. Committing at the model’s forecast keeps the promise you make the units.'),
+      lesson: 'Choose the model for the size you are growing into; switching later costs more than starting right.' },
+    { id: 'BRN-10-02', phase: 'Quarter 2',
+      stem: 'Unit heads complain that requests vanish. How do you run intake?',
+      updateIf: { central: 'With one central backlog, the queue is already the units’ main complaint.' },
+      options: ['Each unit emails requests to whichever engineer it knows best', 'One front door with service levels, self-service for small asks, a council', 'A weekly meeting where every unit head argues for each of their requests in turn', 'Accept requests only once a year, during annual planning'],
+      answer: 1,
+      whyNot: { 0: 'Requests depend on who you know, and nothing is visible or comparable.', 2: 'Every request takes everyone’s time, and the loudest unit wins.', 3: 'A year is too slow for most requests, and the units will route around it.' },
+      effects: eff({ control: -10, trust: -5 }, { speed: 5, control: 10, trust: 10 }, { speed: -10, trust: -5 }, { speed: -15, trust: -10 }),
+      why: 'A single, visible front door with service levels, a self-service route for small work and a council for priorities makes demand comparable and keeps small asks moving.',
+      lesson: 'Make demand visible in one place; send small work to self-service.' },
+    { id: 'BRN-10-03', phase: 'Quarter 3',
+      stem: t('Two units bought the same CRM separately: {{$og.crmA}}k and {{$og.crmB}}k a year. The vendor offers one contract for both at {{$og.crmOne}}k. What do you do?'),
+      options: ['Leave both contracts alone so that each unit keeps control of its own tool', t('Consolidate at {{$og.crmOne}}k with one shared instance and unit-level configuration'), 'Cancel both contracts and build a CRM on the central platform', 'Move both units to a different CRM that neither one uses today'],
+      answer: 1,
+      whyNot: { 0: 'The duplicate spend and the separate customer data stay.', 2: 'A CRM is utility software for Halbrook; building one costs far more than it saves.', 3: 'A migration for both units, with no saving the offer does not already give.' },
+      effects: eff({ cost: -10 }, { cost: 10, control: 5 }, { cost: -15, speed: -10 }, { speed: -10, trust: -5 }),
+      pv: { 1: { planned: OG.crmSave, actual: OG.crmSave } },
+      why: t('{{$og.crmA}}k + {{$og.crmB}}k − {{$og.crmOne}}k saves {{$og.crmSave}}k a year, and one instance gives one view of shared customers.'),
+      lesson: 'Consolidate duplicate utility tools when the saving survives the migration cost.' },
+    { id: 'BRN-10-04', phase: 'Quarter 4',
+      stem: 'Analysts in the newest unit are pasting customer data into an unapproved AI tool. What do you do?',
+      updateIf: { central: 'The central queue’s wait is the reason the analysts give.' },
+      options: ['Block the tool and send a warning to everyone in the unit', 'An approved tool through the unit’s spoke, a short amnesty and clear data rules', 'Ignore it until the next audit, since the analysts are getting good results quickly', 'Ban all AI tools across Halbrook until a policy is written'],
+      answer: 1,
+      whyNot: { 0: 'Use moves to another unapproved tool, now hidden.', 2: 'Customer data keeps leaving under no contract.', 3: 'A blanket ban stops legitimate use and drives the rest out of sight.' },
+      effects: eff({ control: 5, trust: -10 }, { control: 10, trust: 5, speed: 5 }, { control: -20 }, { speed: -15, trust: -10 }),
+      why: 'An approved route through the unit’s own spoke meets the need that drove the shadow use; the amnesty brings existing use into view. Simulation BRN-8 goes deeper.',
+      lesson: 'Shadow AI is unmet demand; meet it through an approved route.' },
+    { id: 'BRN-10-05', phase: 'Quarter 5',
+      stem: 'The sixth unit joins with its own IT team of six and its own systems. What do you do with them?',
+      options: ['Lay off the acquired team and move all of their systems to the hub at once', 'Make the team the unit’s spoke; move systems to the platform on a roadmap', 'Leave the team and systems entirely separate from the rest of Halbrook', 'Move the whole team into the hub and leave the unit with no spoke'],
+      answer: 1,
+      whyNot: { 0: 'You lose the people who know the unit’s systems just when you need them.', 2: 'A seventh island with its own tools and risks.', 3: 'The unit loses its local capacity and its link to the platform.' },
+      effects: eff({ trust: -15, speed: -10 }, { speed: 5, trust: 10, control: 5 }, { control: -10, cost: -5 }, { speed: -5, trust: -10 }),
+      why: 'The acquired team already knows the unit; as its spoke it keeps local speed while systems move onto shared standards at a planned pace.',
+      lesson: 'Fold acquired teams in as spokes; migrate systems on a roadmap.' },
+    { id: 'BRN-10-06', phase: 'Quarter 6',
+      stem: 'Spokes are choosing their own tools for logging, identity and data storage. What standards do you set?',
+      options: ['None; spokes choose freely, so that each unit can move at its own speed', 'A short list of required shared services and a paved road for the rest', 'A mandatory central tool for every category, with no exceptions', 'Whatever each spoke lead and the hub can agree case by case'],
+      answer: 1,
+      whyNot: { 0: 'Duplicate tools and risk grow with every unit.', 2: 'Every case becomes an exception fight, and spokes slow down.', 3: 'Case-by-case deals give no predictability and no shared platform.' },
+      effects: eff({ control: -15, cost: -10 }, { control: 10, cost: 5, speed: 5 }, { speed: -15, trust: -10 }, { control: -5, speed: -5 }),
+      why: 'Require the few shared services where duplication is costly or risky (identity, logging, data storage), and make the paved road the easiest choice for everything else.',
+      lesson: 'Mandate little, make the paved road easiest, and keep identity and data shared.' },
+    { id: 'BRN-10-07', phase: 'Quarter 7',
+      stem: 'The CFO wants unit heads to see what their technology costs. How do you start?',
+      options: ['Full chargeback from this quarter, billed by unit for every single service', 'Showback for a year, then chargeback for the services units control', 'Keep all technology costs central and share no figures at all', 'Split every cost evenly across the units, whatever their use'],
+      answer: 1,
+      whyNot: { 0: 'Bills before trusted data start disputes over allocations.', 2: 'Units cannot see what their choices cost.', 3: 'An even split rewards heavy users and punishes light ones.' },
+      effects: eff({ trust: -10, cost: 5 }, { cost: 10, trust: 5 }, { cost: -10 }, { trust: -10 }),
+      why: 'Showback builds trust in the figures before money moves; chargeback then applies to the costs units can actually change. Lesson ec-8 covers the mechanics.',
+      lesson: 'Show costs before you charge them, and charge only what units control.' },
+    { id: 'BRN-10-08', phase: 'Quarter 8',
+      stem: t('The board asks how the operating model performed as Halbrook grew to {{og.n8}} units. What do you present?'),
+      options: ['The number of tickets closed and projects started across every unit during the year', 'Value delivered against committed, duplicate tools, shadow AI, next decisions', 'An org chart of the hub and each spoke with their headcounts', 'A survey of unit heads’ satisfaction with the technology team'],
+      answer: 1,
+      whyNot: { 0: 'Activity, with no outcome or risk.', 2: 'Structure, not results.', 3: 'One input, with no figures the board can check.' },
+      effects: eff({ trust: -10 }, { trust: 15, control: 5 }, { trust: -5 }, { trust: -5 }),
+      why: 'The board needs outcomes against the commitment, the risks the model controls, and the decisions ahead. Lesson bd-3 covers the quarterly update.',
+      lesson: 'Report the model by its outcomes and risks, not its shape.' }
+  ],
+  endings: [
+    { min: 75, title: 'Built for the size you became', text: 'The model fitted the growth from the start, demand was visible, duplicates and shadow tools were dealt with, and the board saw outcomes.' },
+    { min: 55, title: 'Growing pains', text: 'The model held in places, but queues, duplicate tools or a costly switch ate into what the units were promised.' },
+    { min: 0, title: 'Outgrown', text: 'The model did not fit the growth: queues or duplicates multiplied, shadow tools spread and the units stopped trusting the commitments.' }
+  ]
+});
+
+// BRN-11: AI portfolio over eight quarters (AI leadership). Value is $k a year of net value (measured value minus run cost):
+// planned = what you tell the board, actual = what Finance measures. Pilots and figures are fictional (N.ap).
+const AP = N.ap;
+runs.push({
+  id: 'BRN-11', status: 'Draft', lane: 'ai-leadership', section: 'portfolio-sim', levels: ['vp', 'c-level'],
+  title: 'AI portfolio, eight quarters', role: 'Chief AI Officer',
+  blurb: 'Eight quarterly decisions on an AI portfolio: scoring ideas, setting pilot exit criteria, a pilot that misses, choosing what to scale, reporting value, a cheaper model, a use case that decides about people, and the board report. Figures are computed in code; the company is fictional.',
+  briefing: t('You are Chief AI Officer of Brackley Mutual (fictional), an insurer. Teams have proposed {{ap.ideas}} AI ideas; {{ap.pilots}} pilots are running. The assistant already in use returns {{$ap.startK}}k a year that Finance confirms. Pilots (values a year, $k): U-1 Claims document intake, measured {{$ap.meas1}}k, claimed {{$ap.claim1}}k, run cost {{$ap.run1}}k, {{$ap.scale1}}k to scale. U-2 Customer email drafting, {{$ap.meas2}}k, {{$ap.claim2}}k, {{$ap.run2}}k, {{$ap.scale2}}k. U-3 Fraud triage assistant, {{$ap.meas3}}k, {{$ap.claim3}}k, {{$ap.run3}}k, {{$ap.scale3}}k. U-4 Underwriting summaries, {{$ap.meas4}}k, {{$ap.claim4}}k, {{$ap.run4}}k, {{$ap.scale4}}k. U-5 Code assistant for IT, {{$ap.meas5}}k, {{$ap.claim5}}k, {{$ap.run5}}k, {{$ap.scale5}}k. U-6 Call summarization, {{$ap.meas6}}k, {{$ap.claim6}}k, {{$ap.run6}}k, {{$ap.scale6}}k. U-4 missed the accuracy bar agreed before it started; the others met theirs.'),
+  meters: ['value', 'risk', 'focus', 'trust'],
+  meterLabels: { value: 'Measured value', risk: 'Risk control', focus: 'Portfolio focus', trust: 'Board trust' },
+  start: { planned: AP.startK, actual: AP.startK },
+  predNote: 'Here predictability is net value Finance measures ÷ net value you told the board to expect.',
+  endLabel: 'See the result',
+  steps: [
+    { id: 'BRN-11-01', phase: 'Quarter 1',
+      stem: t('You have {{ap.ideas}} ideas and room for a handful of pilots. How do you choose?'),
+      options: ['Fund the ideas from the most senior sponsors first', 'Score each on value, feasibility, data readiness and risk, then fund the top few', 'Fund every idea a little, so that no team or sponsor feels left out of the program', 'Fund the ideas that competitors have already announced publicly'],
+      answer: 1,
+      whyNot: { 0: 'Seniority is not value.', 2: 'Thin funding everywhere starves the pilots that could work.', 3: 'An announcement is not evidence of value for Brackley.' },
+      effects: eff({ focus: -10, trust: -5 }, { focus: 10, value: 5 }, { focus: -15, value: -5 }, { focus: -10 }),
+      why: 'A written score on value, feasibility, data readiness and risk makes the choice comparable and defensible. Lesson as-2 covers scoring.',
+      lesson: 'Score ideas the same way, then concentrate funding.' },
+    { id: 'BRN-11-02', phase: 'Quarter 2',
+      stem: 'Before the next pilots start, what do you agree with each sponsor?',
+      options: ['Nothing yet; criteria are best set once the first pilot results are known', 'A baseline, the measure, the bar to scale and the date of the decision', 'Only the pilot’s budget and its end date', 'A promise from the vendor about the accuracy it will reach'],
+      answer: 1,
+      whyNot: { 0: 'Criteria set after the results bend to fit them.', 2: 'Budget and date say nothing about success.', 3: 'A vendor promise is not your measure.' },
+      effects: eff({ focus: -10, trust: -5 }, { focus: 10, trust: 10 }, { focus: -5 }, { risk: -5, trust: -5 }),
+      why: 'Exit criteria agreed before the pilot (baseline, measure, bar and decision date) make the scale or stop call fair. Lesson as-3 covers gates.',
+      lesson: 'Agree the bar to scale before the pilot starts.' },
+    { id: 'BRN-11-03', phase: 'Quarter 3',
+      stem: t('U-4 underwriting summaries missed the accuracy bar. Its sponsor claims {{$ap.u4claim}}k a year; Finance measured {{$ap.u4meas}}k. What do you do?'),
+      options: ['Scale it anyway, since its claimed value is the largest anywhere in the portfolio', 'Stop it as agreed, record why, and let the sponsor re-propose with a new design', 'Extend the pilot for another year without changing anything about it', 'Lower the accuracy bar so that the pilot passes this time'],
+      answer: 1,
+      whyNot: { 0: 'Scaling a pilot that failed its own bar spends money on a known shortfall.', 2: 'An open-ended extension delays the decision and the cost keeps running.', 3: 'Moving the bar after the result makes every gate meaningless.' },
+      effects: eff({ risk: -10, value: -10 }, { focus: 10, trust: 10 }, { focus: -10, value: -5 }, { trust: -15, risk: -10 }),
+      sets: { 0: 'scaledU4' },
+      why: 'The bar was agreed in advance; stopping as agreed, with a route back for a better design, keeps every other gate credible.',
+      lesson: 'Stop what misses its agreed bar, and leave a route back.' },
+    { id: 'BRN-11-04', phase: 'Quarter 4',
+      stem: t('You have {{$ap.budget}}k to scale pilots that met their bar. Which set gives the most net value a year (measured value minus run cost)?'),
+      updateIf: { scaledU4: 'U-4 is already being scaled outside this budget, against its own failed bar.' },
+      options: [t('{{ap.claimIds}}, the two with the largest claimed value'), t('{{ap.bestIds}}, chosen by checking every combination'), t('{{ap.measIds}}, the two with the largest measured value'), t('All five pilots that met their agreed bar ({{ap.allIds}})')],
+      answer: 1,
+      whyNot: { 0: t('U-4 did not meet its bar, and the pair nets {{$ap.claimNet}}k measured against {{$ap.claimPlan}}k claimed.'), 2: t('{{$ap.measNet}}k net a year for {{$ap.measCost}}k: the large pair leaves less room than four smaller ones.'), 3: t('{{$ap.allCost}}k is over the {{$ap.budget}}k budget.') },
+      effects: eff({ value: -10, risk: -10, trust: -10 }, { value: 15, focus: 5 }, { value: 5 }, { focus: -10, trust: -10 }),
+      pv: { 0: { planned: AP.claimPlan, actual: AP.claimNet }, 1: { planned: AP.bestNet, actual: AP.bestNet }, 2: { planned: AP.measPlan, actual: AP.measNet } },
+      why: t('Checking every combination of the eligible pilots within {{$ap.budget}}k gives {{ap.bestIds}}: {{$ap.bestNet}}k net a year for {{$ap.bestCost}}k. Promised at measured value, it lands as promised.'),
+      lesson: 'Scale by measured net value within the budget, and check the combinations.' },
+    { id: 'BRN-11-05', phase: 'Quarter 5',
+      stem: t('Across the pilots, teams claim {{$ap.claimTotal}}k a year; Finance has measured {{$ap.measTotal}}k ({{ap.measPct}}%). What do you report?'),
+      options: [t('The claimed {{$ap.claimTotal}}k, since the teams are closest to the work'), t('The measured {{$ap.measTotal}}k, with the gap and how it will be closed'), 'An average of the claimed and measured figures', 'Neither figure until every pilot has been fully audited'],
+      answer: 1,
+      whyNot: { 0: 'A claim the CFO cannot confirm costs trust when it is checked.', 2: 'Averaging a measured and an unmeasured figure produces a number nobody stands behind.', 3: 'Silence leaves the board unable to judge the program.' },
+      effects: eff({ trust: -15 }, { trust: 15, value: 5 }, { trust: -10 }, { trust: -10 }),
+      why: 'Report what Finance confirms and show the gap with a plan to measure the rest. Lesson as-5 covers claimed against measured value.',
+      lesson: 'Report measured value; show the gap to claimed.' },
+    { id: 'BRN-11-06', phase: 'Quarter 6',
+      stem: t('A cheaper model costs {{$ap.cNew}} a task against {{$ap.cNow}} now, on {{ap.tasksQ}} tasks a quarter. What do you do?'),
+      options: ['Switch every use case over to the cheaper model this week, to bank the saving', 'Test each use case on your evaluation set; switch those that pass', 'Stay on the current model, since a cheaper model must be worse', 'Ask the vendor whether the new model is good enough for us'],
+      answer: 1,
+      whyNot: { 0: 'A switch without evaluation risks quality failures in production that cost more than the saving.', 2: 'Price does not decide quality; the evaluation does.', 3: 'The vendor cannot test your use cases for you.' },
+      effects: eff({ risk: -15, value: -5 }, { value: 10, risk: 5 }, { value: -5 }, { risk: -5 }),
+      pv: { 1: { planned: AP.save, actual: AP.save } },
+      why: t('{{ap.tasksQ}} tasks × 4 quarters × ({{$ap.cNow}} − {{$ap.cNew}}) is {{$ap.save}}k a year if every use case passes. Lesson ec-6 covers cost per task.'),
+      lesson: 'Switch models on evidence from your own evaluation set.' },
+    { id: 'BRN-11-07', phase: 'Quarter 7',
+      stem: 'A team proposes using AI to recommend which claims to deny. What do you require first?',
+      options: ['Nothing extra; it is just another use case for the portfolio', 'A risk review: error and fairness tests, a human decision, appeals, legal sign-off', 'A larger budget, so that the model can be made more accurate before launch', 'Approval from the vendor’s own responsible AI team before anything goes live'],
+      answer: 1,
+      whyNot: { 0: 'A recommendation that decides about people carries legal and fairness risk the other use cases do not.', 2: 'Accuracy alone does not address fairness, appeal or accountability.', 3: 'The accountability is Brackley’s, not the vendor’s.' },
+      effects: eff({ risk: -20, trust: -10 }, { risk: 15, trust: 5 }, { risk: -5 }, { risk: -10 }),
+      why: 'A use case that decides about people needs testing for errors and unfairness, a person making the decision, an appeal route and legal sign-off before it starts. Lesson rk-6 and the AIGP deck cover the rules.',
+      lesson: 'Put decisions about people through a risk review before you build.' },
+    { id: 'BRN-11-08', phase: 'Quarter 8',
+      stem: 'The board asks how the AI portfolio performed this year. What do you present?',
+      options: ['The number of AI ideas submitted and pilots launched across the whole year', 'Measured net value against the promise, what you stopped, risks, next bets', 'A demonstration of the most impressive pilot running live', 'A comparison with the AI announcements competitors made this year'],
+      answer: 1,
+      whyNot: { 0: 'Activity, not results.', 2: 'A demo shows possibility, not value.', 3: 'Competitors’ announcements say nothing about Brackley’s results.' },
+      effects: eff({ trust: -10 }, { trust: 15, focus: 5 }, { trust: -5 }, { trust: -5 }),
+      why: 'Measured value against the promise, the stops, the risks and the next bets show a portfolio under control. Lesson bd-6 covers “are we behind on AI?”.',
+      lesson: 'Report the portfolio by measured value, stops and risks.' }
+  ],
+  endings: [
+    { min: 75, title: 'A portfolio the board trusts', text: 'Ideas were scored, gates held, the best set was scaled on measured value, cheaper models were tested first and decisions about people were reviewed.' },
+    { min: 55, title: 'Value with leaks', text: 'Some bets paid off, but a moved gate, a claimed number or an untested switch cost value or the board’s trust.' },
+    { min: 0, title: 'Pilots without a portfolio', text: 'Funding followed sponsors and claims, failed pilots scaled, and the board heard activity instead of value.' }
+  ]
+});
+
 runs[0].steps.forEach((st, i) => place(st, POS[i]));
 const POS2 = [3, 0, 2, 1, 0, 3];
 runs[1].steps.forEach((st, i) => place(st, POS2[i]));
@@ -873,4 +1056,8 @@ require('assert')(runs[6].id === 'BRN-7' && runs[7].id === 'BRN-8' && runs[8].id
 runs[6].steps.forEach((st, i) => place(st, POS7[i]));
 runs[7].steps.forEach((st, i) => place(st, POS8[i]));
 runs[8].steps.forEach((st, i) => place(st, POS9[i]));
+const POS10 = [3, 0, 2, 1, 0, 3, 1, 2], POS11 = [2, 1, 3, 0, 1, 2, 0, 3];
+require('assert')(runs[9].id === 'BRN-10' && runs[10].id === 'BRN-11');
+runs[9].steps.forEach((st, i) => place(st, POS10[i]));
+runs[10].steps.forEach((st, i) => place(st, POS11[i]));
 module.exports = runs;

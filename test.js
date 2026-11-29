@@ -85,7 +85,9 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
       // Phase 5a: board, people and change, vendors, BR-17, BR-18, BRL-15..17 (every new screen)
       '#lesson-bd-1', '#lesson-bd-2', '#lesson-bd-3', '#lesson-bd-4', '#lesson-bd-5', '#lesson-bd-6', '#lesson-pc-1', '#lesson-pc-2', '#lesson-pc-3', '#lesson-pc-4', '#lesson-pc-5', '#lesson-pc-6',
       '#lesson-bv-1', '#lesson-bv-2', '#lesson-bv-3', '#lesson-bv-4', '#lesson-bv-5', '#lesson-bv-6', '#packet-br-17', '#packet-br-18', '#stage-br-17-1', '#stage-br-17-2', '#stage-br-17-3', '#stage-br-17-4',
-      '#stage-br-18-1', '#stage-br-18-2', '#stage-br-18-3', '#stage-br-18-4', '#rp-brl-15', '#rp-brl-16', '#rp-brl-17']) {
+      '#stage-br-18-1', '#stage-br-18-2', '#stage-br-18-3', '#stage-br-18-4', '#rp-brl-15', '#rp-brl-16', '#rp-brl-17',
+      // Phase 5b: BRN-10, BRN-11, the five case interviews
+      '#run-brn-10', '#run-brn-11', '#packet-br-19', '#packet-br-20', '#packet-br-21', '#packet-br-22', '#packet-br-23', '#stage-br-19-1', '#stage-br-20-1', '#stage-br-21-1', '#stage-br-22-1', '#stage-br-23-1']) {
       await page.goto(URL + h); await page.waitForTimeout(150); await fit(page, tag + ' ' + h);
     }
     await page.goto(URL + '#lesson-om-3'); await page.waitForSelector('[data-act="check-pick"]');
@@ -126,7 +128,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     await act(page, 'lane', 'cio'); await page.waitForSelector('.secrow');
     ok(/#lane-cio$/.test(page.url()), 'opening CIO sets #lane-cio');
     ok(/C-level/.test(await page.locator('.playtop .meta').textContent()), 'lane header shows the level filter');
-    ok(await page.locator('.secrow').count() === 15 && /Operating model/.test(await page.locator('.secrow').first().textContent()), 'CIO lane lists its sections');
+    ok(await page.locator('.secrow').count() === 17 && /Operating model/.test(await page.locator('.secrow').first().textContent()), 'CIO lane lists its sections');
     await page.reload(); await page.waitForSelector('.secrow');
     ok(await page.locator('[data-act="level"][aria-pressed="true"]').count() === 1, 'level filter survives a reload');
     await act(page, 'home'); await page.waitForSelector('.lanebtn');
@@ -254,7 +256,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     const BANK = await page.evaluate(() => BANK);
     await act(page, 'lane', 'ai-leadership'); await page.waitForSelector('.secrow');
     ok(/#lane-ai-leadership$/.test(page.url()), 'opening AI leadership sets #lane-ai-leadership');
-    ok(await page.locator('.secrow').count() === 17 && await page.locator('.secrow .soon').count() === 0, 'AI lane lists 17 sections, all built');
+    ok(await page.locator('.secrow').count() === 21 && await page.locator('.secrow .soon').count() === 0, 'AI lane lists 21 sections, all built');
     const roles = await page.locator('.roles .pill').allTextContents();
     ok(roles.join('|') === 'Director of AI Enablement|AI Program Lead|AI Governance Lead|Head of AI Transformation|VP/SVP Enterprise AI|Head of AI|Chief AI Officer (CAIO)', 'AI lane shows its seven titles');
     const n = sel => page.locator(sel + ' .itemrow').count();
@@ -383,7 +385,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     }
     await page.goto(URL + '#lane-cto'); await page.waitForSelector('.secrow');
     { const n = sel => page.locator(sel + ' .itemrow').count();
-      ok(await page.locator('.secrow').count() === 18, 'CTO lane lists 18 sections');
+      ok(await page.locator('.secrow').count() === 20, 'CTO lane lists 20 sections');
       ok(await n('#cto-tech-strategy') === 6 && await n('#cto-engineering-delivery') === 6 && await n('#cto-operating-model') === 6 && await n('#cto-economics') === 8, 'CTO lane: 6 + 6 module lessons, shared operating model (6) and economics (8)');
       ok(await n('#cto-debt-sim') === 1 && await n('#cto-cost-sim') === 1 && await page.locator('#cto-cost-sim a[href="#run-brn-2"]').count() === 1 && await n('#cto-first-90') === 1 && await n('#cto-packets') === 1 && await n('#cto-role-plays') === 3 && await n('#cto-behavioral') === 1, 'CTO lane: BRN-6, BRN-2 under its own id, BR-13, BR-14, 3 role-plays, prompts');
       ok(/OK which two beats/.test(await page.locator('#cto-tmay').textContent()) && await n('#cto-tmay') === 0, 'CTO lane TMAY held back');
@@ -445,7 +447,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
         ok(await page.locator('#' + ln + '-incident-sim .cchip.draft').count() === sims.length, ln + ' incident sims carry Draft labels');
       }
       await page.goto(URL + '#lane-data-leadership'); await page.waitForSelector('.secrow');
-      ok(await page.locator('.secrow').count() === 16, 'data lane lists 16 sections'); }
+      ok(await page.locator('.secrow').count() === 18, 'data lane lists 18 sections'); }
     { const m = BANK.modules.find(x => x.id === 'risk');
       ok(m && m.lessons.length === 6 && m.checks.length === 12 && m.lessons.concat(m.checks).every(x => x.status === 'Draft' && x.levels.length), 'risk: 6 lessons, 12 Draft checks with levels');
       ok(m.lessons.every(l => l.body.every(p => /\((Read|Relayed|Inferred)/.test(p))), 'risk: every paragraph carries a tier tag');
@@ -464,7 +466,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     }
     await page.goto(URL + '#lane-ciso'); await page.waitForSelector('.secrow');
     { const n = sel => page.locator(sel + ' .itemrow').count();
-      ok(await page.locator('.secrow').count() === 15 && await page.locator('.secrow .soon').count() === 0, 'CISO lane lists 15 sections, all built');
+      ok(await page.locator('.secrow').count() === 17 && await page.locator('.secrow .soon').count() === 0, 'CISO lane lists 17 sections, all built');
       const roles = await page.locator('.roles .pill').allTextContents();
       ok(['CISO', 'VP Information Security', 'Head of Security', 'Director of Security Operations', 'Director of Governance, Risk and Compliance'].every(r => roles.indexOf(r) !== -1), 'CISO lane shows its five titles');
       ok(await n('#ciso-security-program') === 6 && await n('#ciso-risk') === 6 && await n('#ciso-operating-model') === 6 && await n('#ciso-economics') === 8, 'CISO lane: 6 module lessons, shared risk (6), operating model (6) and economics (8)');
@@ -562,6 +564,38 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
         }
       }
     }
+    // ---- Phase 5b: BRN-10 (every lane), BRN-11 (AI lane), case interviews BR-19..23, AI TMAY held back
+    for (const [ln, cs] of [['cio', 'br-19'], ['ai-leadership', 'br-20'], ['data-leadership', 'br-21'], ['cto', 'br-22'], ['ciso', 'br-23']]) {
+      await page.goto(URL + '#lane-' + ln); await page.waitForSelector('.secrow');
+      ok(await page.locator('#' + ln + '-opmodel-sim a[href="#run-brn-10"]').count() === 1 && await page.locator('#' + ln + '-cases a[href="#packet-' + cs + '"]').count() === 1, ln + ' lane lists BRN-10 and its case interview ' + cs.toUpperCase());
+      ok(await page.locator('#' + ln + '-cases .cchip.draft').count() === 1 && await page.locator('#' + ln + '-opmodel-sim .cchip.draft').count() === 1, ln + ' lane: BRN-10 and the case carry Draft labels');
+    }
+    { await page.goto(URL + '#lane-ai-leadership'); await page.waitForSelector('.secrow');
+      ok(await page.locator('#ai-leadership-portfolio-sim a[href="#run-brn-11"]').count() === 1, 'AI lane lists BRN-11');
+      ok(/OK which two beats/.test(await page.locator('#ai-leadership-tmay').textContent()) && await page.locator('#ai-leadership-tmay .itemrow').count() === 0, 'AI lane TMAY held back');
+      ok(BANK.tmayAi.closes.length === 7 && BANK.tmayAi.pendingOk === true, 'AI TMAY: seven closes, hidden'); }
+    for (const [id, wrongRe, label] of [['BRN-10', /^Central throughout/, 'central throughout'], ['BRN-11', /largest claimed value/, 'scaling by claimed value']]) {
+      const r = BANK.runs.find(x => x.id === id), st = r.steps, wi = id === 'BRN-10' ? 0 : 3;
+      ok(r.status === 'Draft' && st.length === 8 && !/\{\{|NaN|undefined/.test(JSON.stringify(r)), id + ': Draft, eight steps, filled');
+      await page.goto(URL + '#run-' + id.toLowerCase()); await page.waitForSelector('.opts');
+      for (let i = 0; i < st.length; i++) {
+        await page.locator('[data-act="run-pick"][data-j="' + st[i].answer + '"]').click(); await page.waitForTimeout(120);
+        const nx = page.locator('[data-act="run-next"]'); if (await nx.count()) { await nx.first().click(); await page.waitForTimeout(120); }
+      }
+      const end = await page.locator('main').textContent();
+      ok(/100(\.0)?%/.test(end) && !/NaN|\{\{/.test(end) && end.indexOf(r.endings[0].title) !== -1, id + ' best path: 100% predictability and the top ending');
+      await page.locator('[data-act="run-replay"]').click(); await page.waitForTimeout(120);
+      for (let i = 0; i < st.length; i++) {
+        const j = i === wi ? st[i].options.findIndex(o => wrongRe.test(o)) : st[i].answer;
+        await page.locator('[data-act="run-pick"][data-j="' + j + '"]').click(); await page.waitForTimeout(120);
+        const nx = page.locator('[data-act="run-next"]'); if (await nx.count()) { await nx.first().click(); await page.waitForTimeout(120); }
+      }
+      const m = /predictability\s*(\d+(\.\d)?)%/i.exec(await page.locator('main').textContent());
+      ok(m && +m[1] < 100, id + ': ' + label + ' lowers predictability (' + (m && m[1]) + '%)');
+    }
+    { const t = ['BR-19', 'BR-20', 'BR-21', 'BR-22', 'BR-23'].map(id => pk(id));
+      ok(t.every(p => p.stages.length === 1 && p.status === 'Draft' && !/\{\{|NaN|undefined/.test(JSON.stringify(p.sections))), 'case interviews: one stage each, Draft, filled');
+      ok(t[0].stages[0].checklist[0] === 'Computes $5,300k found and $4,700k (31.33% of change) left', 'BR-19 checklist filled from the math module'); }
     { const b17 = pk('BR-17'), t17 = JSON.stringify(b17.sections), b18 = pk('BR-18'), t18 = JSON.stringify(b18.sections);
       ok(b17.stages[0].checklist.indexOf('High tier: A-05, A-08, A-12, A-14, A-15') !== -1 && /Translation browser extension/.test(t17) && !/\{\{|NaN|undefined/.test(t17), 'BR-17 filled from data/br17.json and the math module');
       ok(b18.stages[2].checklist.indexOf('J-1, J-2, J-4 for $1,450k, $1,670k of value') !== -1 && /Route optimization/.test(t18) && /"Q4","92","95"/.test(t18) && !/\{\{|NaN|undefined/.test(t18), 'BR-18 filled from data/br18.json and the math module');
