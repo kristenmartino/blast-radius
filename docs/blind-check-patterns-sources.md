@@ -35,4 +35,12 @@ Opened later Nov 29 (Kristen: "approve"):
 | Datos Insights, Centralized and Federated IT Operating Models | same | Says "many insurers", text corrected from "insurers tend to" | Read |
 | SEC, Gerding statement (May 21, 2024) | `content/risk.js` | Matches, and also covers incidents judged immaterial; text now says so and names Item 1.05 | Read |
 
-Still Relayed: ISO 27001 and NSF (both sites refuse the fetch, again Nov 29) and the Claude prompt-engineering page (blocked to the page fetcher).
+Pasted by Kristen Nov 29 (21:13 ET), since the fetcher could not reach them:
+
+| Source | Where used | Result | Tier now |
+|---|---|---|---|
+| Claude docs, Prompt engineering overview | `content/economics.js` ec-6 | The page no longer lists reasons to prompt engineer before fine-tuning. It says to start with success criteria, a way to test and a first draft prompt, and that latency and cost can sometimes be improved more easily by choosing a different model. Text replaced with that | Read |
+| NSF, ISO/IEC 27001 page | `content/risk.js` rk-5 | Three-year cycle, audits each year, recertification in the third year: matches. Its description of the standard (meet each clause, continual improvement, increased trust among the benefits) now carries the first sentence | Read |
+| ISO, ISO/IEC 27001:2022 | rk-5 | Kristen: the page costs money. Dropped as a source; the sentence it carried now rests on the NSF page | removed |
+
+No Relayed sources remain in the app's lessons.
