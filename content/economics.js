@@ -9,7 +9,7 @@ const SRC = {
   finopsRate: ['FinOps Foundation, Rate Optimization capability', 'https://www.finops.org/framework/capabilities/rate-optimization/', 'Read'],
   aws: ['AWS, What are Savings Plans?', 'https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html', 'Read'],
   azure: ['Microsoft Learn, Save compute costs with Azure Reservations', 'https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/save-compute-costs-reservations', 'Read'],
-  claude: ['Claude API pricing (as an example of per-token pricing)', 'https://docs.claude.com/en/docs/about-claude/pricing', 'Relayed (search result text, Nov 24)'],
+  claude: ['Claude API pricing (as an example of per-token pricing)', 'https://platform.claude.com/docs/en/about-claude/pricing', 'Read (Nov 29)'],
   finopsCharge: ['FinOps Foundation, Invoicing & Chargeback capability', 'https://www.finops.org/framework/capabilities/invoicing-chargeback/', 'Read'],
   snowflake: ['Snowflake docs, Understanding compute cost', 'https://docs.snowflake.com/en/user-guide/cost-understanding-compute', 'Read'],
   bigquery: ['Google Cloud, BigQuery pricing', 'https://cloud.google.com/bigquery/pricing', 'Read'],
@@ -47,7 +47,7 @@ const lessons = [
     sources: [SRC.finopsUnitRead, SRC.finopsCharge] },
   { id: 'ec-5', title: 'Paying for AI: per token, committed, or self-hosted', levels: ['vp', 'c-level'],
     body: [
-      'Hosted models are priced per million input and output tokens. Providers discount some patterns: one provider lists a 50% batch discount for requests that can wait, and prices cached input reads at a fraction of the normal input price, with these modifiers stacking (Relayed, Claude API pricing page, search result text, Nov 24).',
+      'Hosted models are priced per million input and output tokens. Providers discount some patterns: one provider lists a 50% batch discount for requests that can wait, and prices cached input reads at a fraction of the normal input price, with these modifiers stacking (Read, Claude API pricing page, Nov 29).',
       'The order of savings usually runs: stop sending repeated input (caching), send work that can wait through batch, measure cost per unit of work, then commit to a baseline. (Inferred.)',
       'Fine-tuning and self-hosting change the cost shape from per-request to fixed: GPUs and staff cost money before the first request. Compute the break-even volume before switching, and set a trigger to revisit. The inference cost simulation in this lane works one through. (Inferred.)'
     ],

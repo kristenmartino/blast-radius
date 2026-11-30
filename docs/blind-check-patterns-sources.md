@@ -9,9 +9,13 @@
 ## Fixes
 
 - Patterns 1 and 2: `NO_VERDICT` in `sims-roleplay.js`, shared by every role-play. A second model (Sonnet) reviewed a first draft and found three gaps (Inferred, from reading): the ban covered only the opening of a reply; "answer plainly" could override the rule that a blunt or hostile question earns nothing; and a broad question could release every private fact. Its proposed line was adopted as written: no remarks on the leader's moves anywhere in a reply; a civil, direct question about a private fact gets that fact in the next reply, one fact at a time; blunt or hostile questions still earn nothing; facts not asked about are never volunteered or listed.
-- Pattern 3: study-kit PR #7 adds the scorer option `learnerSaidFirst` (v0.2.4). Blast Radius turns it on after Kristen merges the PR and creates the `v0.2.4` tag; until then this app stays on v0.2.2, since `vendor/study-kit/` is copied only from a tag.
+- Pattern 3: study-kit PR #7 adds the scorer option `learnerSaidFirst` (v0.2.4). Kristen merged it and created the tag `v0.2.4` at b8dcdd9 (Nov 29, checked with `git ls-remote`). Vendored here (study-kit.js byte-identical to the tag build) and turned on in the role-play config. `test.js` now reads the expected kit version from `vendor/study-kit/VERSION`.
 
-Untested: the live effect of both fixes. Settled by reruns of one role-play per lane plus BRL-6 and BRL-8.
+Live checks (Measured from screenshots, not blind):
+- BRL-9 on 1796000389-95f7, three messages, not scored: a direct question got the launch feature with no remark; a plain offer got no remark on the candor or the offer; a blunt question got a guarded answer and no private fact.
+- BRL-6 on 1796002652-7c1a (v0.2.4, `learnerSaidFirst` on), scored: the leader stated the union consultation rule and HR's role first, and she agreed in words that repeat them. Uncovered listed only the two facts she stated unprompted by the leader (the CFO's 15% and managers briefing agents with retraining). Overall 3 of 4, not reached (no closing summary of who says what). The page does not show whether the scorer flagged the two facts or left them out itself. The saved score was then overwritten with an empty, newer entry (`sims` v30).
+
+Untested: role-plays in the other lanes and BRL-8 under the new line and scorer.
 
 ## Sources opened Nov 29
 
@@ -22,4 +26,13 @@ Untested: the live effect of both fixes. Settled by reruns of one role-play per 
 | Federal Reserve SR 26-2 | `content/dpv.js` | Date, issuers and SR 11-7 replacement match; it also replaces SR 21-8; it says "risk-based", tailored to model risk profile and size and complexity, and does not say "materiality". Text corrected | Read |
 | FinOps Foundation, Unit Economics | `content/economics.js` | Matches (marginal cost and, where feasible, marginal revenue) | Read |
 
-Still Relayed (the fetch approvals went unanswered Nov 29): Claude pricing and prompt-engineering pages (`content/economics.js`), McKinsey and Datos Insights (`content/opmodel.js`), ISO 27001, NSF certification cycle and the SEC Gerding statement (`content/risk.js`).
+Opened later Nov 29 (Kristen: "approve"):
+
+| Source | Where used | Result | Tier now |
+|---|---|---|---|
+| Claude API pricing (now platform.claude.com) | `content/economics.js` ec lesson | Per-million-token prices, 50% batch discount, cache reads at 0.1x base input on most models, and "these multipliers stack" all match | Read |
+| McKinsey, Managing the forces of fragmentation | `content/opmodel.js` | Matches ("a central core of standard IT components and local layers") | Read |
+| Datos Insights, Centralized and Federated IT Operating Models | same | Says "many insurers", text corrected from "insurers tend to" | Read |
+| SEC, Gerding statement (May 21, 2024) | `content/risk.js` | Matches, and also covers incidents judged immaterial; text now says so and names Item 1.05 | Read |
+
+Still Relayed: ISO 27001 and NSF (both sites refuse the fetch, again Nov 29) and the Claude prompt-engineering page (blocked to the page fetcher).

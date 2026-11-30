@@ -5,8 +5,8 @@
 const ALL = ['director', 'vp', 'c-level'];
 const SRC = {
   isg: ['ISG, The Hub-and-Spoke IT Operating Model', 'https://isg-one.com/articles/the-hub-and-spoke-it-operating-model', 'Read'],
-  datos: ['Datos Insights, centralized vs. federated IT operating models (brief summary)', 'https://datos-insights.com/?p=13766', 'Relayed'],
-  mck: ['McKinsey, Managing the forces of fragmentation (federated model)', 'https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/managing-the-forces-of-fragmentation-how-it-can-balance-local-needs-and-global-efficiency-in-a-multipolar-world', 'Relayed'],
+  datos: ['Datos Insights, Centralized and Federated IT Operating Models', 'https://datos-insights.com/?p=13766', 'Read (Nov 29)'],
+  mck: ['McKinsey, Managing the forces of fragmentation (federated model)', 'https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/managing-the-forces-of-fragmentation-how-it-can-balance-local-needs-and-global-efficiency-in-a-multipolar-world', 'Read (Nov 29)'],
   omb: ['White House, OMB AI memo fact sheet (M-25-21)', 'https://www.whitehouse.gov/wp-content/uploads/2025/02/AI-Memo-Fact-Sheet.pdf', 'Read'],
   nist: ['NIST Cybersecurity Framework 2.0 (CSWP 29), GOVERN function', 'https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf', 'Read'],
   finops: ['FinOps Foundation, Invoicing & Chargeback capability', 'https://www.finops.org/framework/capabilities/invoicing-chargeback/', 'Read'],
@@ -26,7 +26,7 @@ const lessons = [
     body: [
       'ISG describes four structures (Read). Centralized: IT sits in one unit that provides standard services to every business unit. Decentralized: IT sits inside the business units with no central unit. Hybrid: partly central, partly in the units. Hub-and-spoke: IT is coordinated by a central hub but performed in the units.',
       'Each fails in a recognisable way (Read, ISG). Centralized IT can lack knowledge of each unit’s processes and slow down under competing priorities, which pushes teams toward shadow IT. Decentralized IT duplicates software, weakens purchasing power and makes security harder. Hybrid models create duplicate effort when roles are unclear. Hub-and-spoke still depends on clear mandates, or teams build the same thing twice.',
-      'Federated is the term many firms use for a central core of standard components with local layers on top (Relayed, McKinsey snippet). Datos Insights notes insurers tend to cycle between centralized and federated models every few years (Relayed, summary only).'
+      'Federated is the term many firms use for a central core of standard components with local layers on top (Read, McKinsey). Datos Insights notes that many insurers cycle between centralized and federated models every few years (Read, Datos Insights).'
     ],
     sources: [SRC.isg, SRC.mck, SRC.datos] },
   { id: 'om-3', title: 'Intake, councils and saying no', levels: ['director', 'vp'],
