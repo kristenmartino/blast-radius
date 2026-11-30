@@ -18,7 +18,7 @@ Kristen approved all six recommendations Nov 29 ("approve all"). This branch car
 It added the budgets (all within ±1) and found every opener cue fits its question. Its other flags, and why nothing changed:
 - "Stressed beats do not get the most time per word": it counted words in the beat descriptions; the budgets use the Story Bank paragraph word counts, where each stressed beat gets 1.5× its share by construction.
 - "The CIO and CISO 30-second cuts leave out beat 3": the CIO cut was approved earlier as written; the CISO cut copies it. Data, AI and CTO cuts keep one stressed beat in full and shorten the other, as a 30-second cut must.
-- Beat 4's wording ("Land the enterprise systems ownership…") and "one line" vs "one sentence": existing CIO text, left for Kristen.
+- Beat 4's wording: reworded Nov 29 on Kristen's "yes" to "Land your ownership of billing and order-to-cash, working across business and engineering teams" (the old line's "priorities" had no verb). "One line" vs "one sentence" left as is.
 
 ## 2. Direct-question line (BRL-9, BRL-16)
 - BRL-9 persona adds: "If asked directly what the prospect needs for its launch, say plainly which feature it is."
