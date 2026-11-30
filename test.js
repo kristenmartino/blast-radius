@@ -143,7 +143,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     ok(await page.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'dark', 'theme survives a reload');
     await act(page, 'theme', 'system');
     ok(await page.evaluate(() => document.documentElement.hasAttribute('data-theme')) === false, 'system theme clears the override');
-    ok(await page.evaluate(() => /^v?0\.2\.2$/.test(window.StudyKit.version)), 'study-kit v0.2.2 loaded');
+    { const want = require('fs').readFileSync(require('path').join(__dirname, 'vendor/study-kit/VERSION'), 'utf8').split('\n')[0].replace(/^v/, ''); ok(await page.evaluate(w => window.StudyKit.version.replace(/^v/, '') === w, want), 'study-kit ' + want + ' loaded (vendor/study-kit/VERSION)'); }
     await ctx.close();
   }
 
