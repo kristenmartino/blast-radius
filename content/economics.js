@@ -14,7 +14,7 @@ const SRC = {
   snowflake: ['Snowflake docs, Understanding compute cost', 'https://docs.snowflake.com/en/user-guide/cost-understanding-compute', 'Read'],
   bigquery: ['Google Cloud, BigQuery pricing', 'https://cloud.google.com/bigquery/pricing', 'Read'],
   finopsUnitRead: ['FinOps Foundation, Unit Economics capability', 'https://www.finops.org/framework/capabilities/unit-economics/', 'Read'],
-  claudePrompt: ['Claude docs, Prompt engineering overview: when to prompt engineer', 'https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview', 'Relayed (search result text, Nov 24; the page fetch needed approval)']
+  claudePrompt: ['Claude docs, Prompt engineering overview: when to prompt engineer', 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview', 'Read (Nov 29, text pasted by Kristen)']
 };
 const lessons = [
   { id: 'ec-1', title: 'Total cost of ownership', levels: ['vp', 'c-level'],
@@ -56,7 +56,7 @@ const lessons = [
     body: [
       t('Price an AI task the way the business pays for it: model cost per attempt times attempts, plus the time a person spends checking the output, plus the cost of errors that get through. With {{$ec6.att}} an attempt, {{ec6.tries}} attempts, {{ec6.revMin}} minutes of review at {{$ec6.rate}} an hour and {{ec6.escPct}}% of tasks escaping with a {{$ec6.escCost}} error, a task costs {{$ec6.total}}; review is {{ec6.reviewSharePct}}% of it (Inferred; figures are an invented example computed in this app).'),
       'So the cheapest saving is often in the workflow: better prompts or retrieval that cut review time, or routing only uncertain cases to a person, before any change of model. (Inferred.)',
-      'Anthropic’s documentation lists reasons to try prompt engineering before fine-tuning: it uses the base model, which is typically cheaper; it gives results quickly; and it needs little labelled data, where fine-tuning needs task-specific data and incurs significant cost (Relayed, Claude docs, search result text).',
+      'Anthropic’s prompt engineering guide says to start with clear success criteria, a way to test against them and a first draft prompt, and notes that not every failing measure is best fixed by prompting: latency and cost can sometimes be improved more easily by choosing a different model (Read, Claude docs).',
       'Retrieval adds your own documents to each request, so the model can answer from current policy without retraining. Fine-tuning changes the model itself: it can lower the cost per call at high volume, but it has a setup cost and must be redone when the base model changes. Compute the break-even volume before choosing it. (Inferred.)'
     ],
     sources: [SRC.claudePrompt] },

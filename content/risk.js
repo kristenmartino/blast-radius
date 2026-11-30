@@ -13,8 +13,7 @@ const SRC = {
   sec801: ['SEC, Erik Gerding statement on disclosing cybersecurity incidents (May 21, 2024)', 'https://www.sec.gov/newsroom/speeches-statements/gerding-cybersecurity-incidents-05212024', 'Read (Nov 29)'],
   gdpr: ['GDPR Article 33, Notification of a personal data breach to the supervisory authority (gdpr-info.eu)', 'https://gdpr-info.eu/art-33-gdpr/', 'Read'],
   soc2: ['AICPA guide, SOC 2 Reporting on an Examination of Controls at a Service Organization (excerpt, chapter 1)', 'https://catalogimages.wiley.com/images/db/pdf/9781945498602.excerpt.pdf', 'Read'],
-  iso: ['ISO, ISO/IEC 27001:2022 (search-result text)', 'https://www.iso.org/standard/27001', 'Relayed'],
-  nsf: ['NSF, ISO/IEC 27001 certification steps (search-result text)', 'https://www.nsf.org/testing/information-security/iso-iec-27001', 'Relayed'],
+  nsf: ['NSF, ISO/IEC 27001 Information Security Management System', 'https://www.nsf.org/testing/information-security/iso-iec-27001', 'Read (Nov 29, text pasted by Kristen)'],
   iia: ['The IIA, The IIA’s Three Lines Model: an update of the Three Lines of Defense (July 2020)', 'https://www.theiia.org/globalassets/documents/resources/the-iias-three-lines-model-an-update-of-the-three-lines-of-defense-july-2020/three-lines-model-updated-english.pdf', 'Read'],
   csf: ['NIST, The NIST Cybersecurity Framework (CSF) 2.0, CSWP 29 (February 26, 2024)', 'https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf', 'Read'],
   owasp: ['OWASP GenAI Security Project, LLM02:2025 Sensitive Information Disclosure', 'https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/', 'Read']
@@ -56,10 +55,10 @@ const lessons = [
   { id: 'rk-5', title: 'Audit readiness: SOC 2 and ISO/IEC 27001', levels: ['director', 'vp'],
     body: [
       'A SOC 2 Type 1 report covers the system description and whether controls are suitably designed as of a point in time. A Type 2 report covers a period and adds whether the controls operated effectively throughout it, with the auditor’s tests and results. The trust services categories are security, availability, processing integrity, confidentiality and privacy (Read, AICPA SOC 2 guide).',
-      'ISO/IEC 27001:2022 sets requirements for establishing, implementing, maintaining and continually improving an information security management system, and certification is one way to show customers that information is managed securely (Relayed, ISO, search-result text). Certification bodies audit each year of a three-year cycle, with a recertification audit in the third year (Relayed, NSF, search-result text).',
+      'ISO/IEC 27001:2022 is the international management system standard for information security; certification means meeting the requirements of each clause and keeping the management system improving, and NSF lists increased trust in the business among its benefits (Read, NSF). Certification follows a three-year cycle with audits each year and a recertification audit in the third year (Read, NSF).',
       t('Readiness is evidence collected as the work happens: access reviews, change approvals, backup tests and vendor reviews, each with an owner. A Type 2 report that lists {{rk.exc}} exceptions in {{rk.ctl}} controls tested ({{rk.excPct}}%) is still useful to customers if each exception has an owner, a cause and a fix date. (Inferred.)')
     ],
-    sources: [SRC.soc2, SRC.iso, SRC.nsf] },
+    sources: [SRC.soc2, SRC.nsf] },
   { id: 'rk-6', title: 'Compliance programs and who owns them', levels: ALL,
     body: [
       'The IIA’s Three Lines Model gives first-line roles (those delivering products and services, including support functions) ownership of managing risk in their work. Second-line roles add expertise, support, monitoring and challenge on risk, for example in compliance or information security; they are part of management and never fully independent from it. The third line, internal audit, gives independent assurance, is accountable to the governing body and avoids assuring activities it recently ran. The governing body sets direction, including risk appetite, and oversees internal audit. First- and second-line roles may be blended or separated (Read, IIA Three Lines Model).',
