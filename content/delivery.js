@@ -13,8 +13,8 @@ const SRC = {
   ttFowler: ['Martin Fowler, Team Topologies (2023)', 'https://martinfowler.com/bliki/TeamTopologies.html', 'Read'],
   cncf: ['CNCF TAG App Delivery, Platforms White Paper', 'https://tag-app-delivery.cncf.io/whitepapers/platforms/', 'Read'],
   space: ['Forsgren, Storey et al., The SPACE of Developer Productivity (ACM Queue, 2021)', 'https://queue.acm.org/detail.cfm?id=3454124', 'Read'],
-  brooks: ['Wikipedia, Brooks’s law (search-result text)', 'https://en.wikipedia.org/wiki/Brooks%27s_law', 'Relayed'],
-  meyer: ['Bertrand Meyer, The Mythical Brooks Law (BLOG@CACM; search-result text)', 'https://cacm.acm.org/blogcacm/the-mythical-brooks-law', 'Relayed']
+  brooks: ['Wikipedia, Brooks’s law', 'https://en.wikipedia.org/wiki/Brooks%27s_law', 'Read (Nov 29)'],
+  meyer: ['The Mythical Brooks Law (BLOG@CACM)', 'https://cacm.acm.org/blogcacm/the-mythical-brooks-law', 'Read (Nov 29; the page as opened shows no byline, so the author is not confirmed)']
 };
 const ALL = ['director', 'vp', 'c-level'];
 const lessons = [
@@ -58,7 +58,7 @@ const lessons = [
     body: [
       t('Forecast from items finished per sprint. Example (invented): the last six two-week sprints finished {{cto.sprintsText}} items, a mean of {{cto.tpMean}} and a slowest of {{cto.tpMin}}. {{cto.backlog}} items take {{cto.needMean}} sprints ({{cto.weeksMean}} weeks) at the mean and {{cto.needMin}} sprints ({{cto.weeksMin}} weeks) at the slowest rate. In {{cto.weeks}} weeks the team finishes about {{cto.fitMean}} items at the mean and {{cto.fitMin}} at the slowest. (Inferred.)'),
       t('When a date is fixed, fix the scope to what fits at the slow rate ({{cto.fitMin}} here), commit to that, and give a range for the other {{cto.rest}}. A {{cto.weeks}}-week date for all {{cto.backlog}} items needs {{cto.needPer}} items a sprint, more than any of the last six sprints delivered. (Inferred.)'),
-      'Brooks’s law, from The Mythical Man-Month (1975), says adding people to a late software project makes it later; it applies to projects already late, and people added early can help (Relayed, Wikipedia, search text). Bertrand Meyer argues the law describes bad management rather than a rule, and that good managers can shorten schedules by adding people (Relayed, BLOG@CACM, search text).'
+      'Brooks’s law, from The Mythical Man-Month (1975), says adding people to a late software project makes it later; it applies to projects already late, and people added early can help (Read, Wikipedia). A BLOG@CACM post, The Mythical Brooks Law, argues the law holds only as a description of bad project management, and that a competent manager can shorten a schedule by adding people (Read, BLOG@CACM).'
     ],
     sources: [SRC.brooks, SRC.meyer] }
 ];
