@@ -8,7 +8,7 @@ const SRC = {
   mesh: ['Martin Fowler, Data Mesh Principles and Logical Architecture', 'https://martinfowler.com/articles/data-mesh-principles.html', 'Read'],
   finopsUnit: ['FinOps Foundation, Unit Economics capability', 'https://www.finops.org/framework/capabilities/unit-economics/', 'Read'],
   sculley: ['Sculley et al., Hidden Technical Debt in Machine Learning Systems (NIPS 2015), abstract', 'https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html', 'Read'],
-  sr262: ['Federal Reserve, SR 26-2, Revised Guidance on Model Risk Management (April 17, 2026)', 'https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm', 'Relayed (search result text, Nov 24; the letter itself not opened)'],
+  sr262: ['Federal Reserve, SR 26-2, Revised Guidance on Model Risk Management (April 17, 2026)', 'https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm', 'Read (Nov 29)'],
   roadmap: ['Microsoft Learn, Fabric adoption roadmap: Content ownership and management', 'https://learn.microsoft.com/en-us/power-bi/guidance/fabric-adoption-roadmap-content-ownership-and-management', 'Read']
 };
 const ALL = ['director', 'vp', 'c-level'];
@@ -30,7 +30,7 @@ const lessons = [
   { id: 'dpv-3', title: 'Which models to fund, scale or retire', levels: ['vp', 'c-level'],
     body: [
       'The 2015 paper by Sculley and colleagues warns against treating the quick gains from machine learning as free: real systems accrue massive ongoing maintenance costs. Its list of risk factors includes boundary erosion, entanglement, hidden feedback loops, undeclared consumers, data dependencies, configuration issues and changes in the external world (Read, NIPS 2015 abstract).',
-      'In April 2026 the Federal Reserve, the OCC and the FDIC issued SR 26-2, revised model risk management guidance that replaces SR 11-7 and, as law firms and consultancies summarize it, scales expectations to a model’s materiality (Relayed, Federal Reserve page and search-result text, Nov 24).',
+      'In April 2026 the Federal Reserve, the OCC and the FDIC issued SR 26-2, revised model risk management guidance that replaces SR 11-7 and SR 21-8 and takes a risk-based approach, tailored to a bank’s model risk profile and the size and complexity of its operations (Read, Federal Reserve letter, Nov 29).',
       'A working rule: fund a model that has a named owner and a measured outcome. Scale it when the outcome holds on live data and its maintenance cost is known. Retire it when nobody consumes the output, when the inputs have changed under it, or when upkeep costs more than the measured value. (Inferred.)'
     ],
     sources: [SRC.sculley, SRC.sr262] },

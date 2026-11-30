@@ -7,7 +7,7 @@
 const { compute, flat, fill } = require('./math/numbers.js');
 const F = flat(compute()), t = s => fill(s, F);
 // Added to every persona (approved Nov 28): live runs showed personas telling the learner their answer was good.
-const NO_VERDICT = 'Be civil, but never say whether the leader’s answer, question or plan is good, fair, enough, or what you needed; respond only with your own questions and position, and never volunteer a private fact the leader has not earned. When a plan meets your interests you may accept it.';
+const NO_VERDICT = 'Be civil, but never say whether the leader’s answer, question or plan is good, fair, enough, or what you needed, and never remark on what the leader just said or did anywhere in a reply (no "fair question", "good point", "that’s a real offer", "I hear you", no thanks for being candid or plain); begin with your answer, question or position. When the leader asks you a civil, direct question about one of your private facts, answer that question plainly in your next reply, one fact at a time; a blunt or hostile question still earns nothing, and facts the leader has not asked about stay back and are never volunteered or listed. When a plan meets your interests you may accept it.';
 const LIST = [
   { id: 'BRL-1', status: 'Draft', lane: 'cio', section: 'role-plays', levels: ['vp', 'c-level'], title: 'The CFO cuts the IT budget 15%',
     role: 'Dana Whitfield, CFO',
