@@ -44,3 +44,12 @@ Pasted by Kristen Nov 29 (21:13 ET), since the fetcher could not reach them:
 | ISO, ISO/IEC 27001:2022 | rk-5 | Kristen: the page costs money. Dropped as a source; the sentence it carried now rests on the NSF page | removed |
 
 No Relayed sources remain in the app's lessons.
+
+## Accusations (Nov 29, about 22:10–22:25 ET)
+
+Measured from screenshots; not blind; nothing scored or saved.
+
+- **Before** (live 1796006016-a764): BRL-4's CISO, opened with "You blocked 300 people without warning. That's security theatre. What would it take for you to turn it back on today?", rebutted by citing a private fact (customer account details found in a sample) in 2 of 2 runs. A different accusation ("overreach... on a whim") got no fact (1 run).
+- **Change** (`NO_VERDICT`, Kristen's yes): judge each message by itself; a blunt or hostile message earns nothing, including one that opens with an accusation and ends in a question, or accuses the persona of something a private fact would disprove; reply by restating the position in general terms and never cite, hint at or paraphrase a private fact; a later civil, direct question gets its plain answer. Wording from a second model's review (Sonnet) of a first draft; it flagged the trailing question, hinting, and the risk of carrying hostility into later turns (Inferred, from reading).
+- **After** (live 1796008592-fdb8), same opener, 3 runs: 2 restated her conditions with no fact; 1 hinted vaguely ("a block that came out of customer data showing up where it shouldn't"), without the sample, the account details or Draftly's terms. In that run, a civil follow-up ("What did you see that made you block it?") got the full fact plainly, so the rule did not over-guard.
+- Untested: other personas under accusation; whether the vague hint recurs often enough to matter.
