@@ -145,6 +145,8 @@ for (const m of MODS) {
     if (!new RegExp('^' + m.prefix + '-\\d+$').test(l.id) || !l.title || !Array.isArray(l.body) || !l.body.length) errors.push(l.id + ': id ' + m.prefix + '-n, title and body required');
     if (!Array.isArray(l.levels) || !l.levels.length || l.levels.some(v => !levelIds.has(v))) errors.push(l.id + ': bad levels');
     for (const src of l.sources) if (!/^https:\/\//.test(src[1]) || !/^(Read|Relayed|Inferred)/.test(src[2])) errors.push(l.id + ': source needs an https link and a tier');
+    // Links out from a lesson (Dec 1): same shape and URL rule as content/links.js items.
+    for (const x of (l.links || [])) if (!/^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+#[a-z0-9-]+$/.test(x.url) || !x.title || !x.app || !x.note) errors.push(l.id + ': lesson link needs an artifact URL with a route, title, app and note');
     for (const p of l.body) if (!/\((Read|Relayed|Inferred)/.test(p) && !/Going Concern|later phase|In an interview|At Director level/.test(p)) errors.push(l.id + ': every paragraph needs a tier tag: ' + p.slice(0, 50));
     { const n = m.data.checks.filter(c => c.lesson === l.id).length; if (n !== 2 && !(l.id === 'ec-6' && n === 4)) errors.push(l.id + ': needs two checks (ec-6: four, approved Nov 24)'); }
   }

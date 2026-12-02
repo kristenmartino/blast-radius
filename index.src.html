@@ -198,6 +198,7 @@ __KIT_CSS__
       '<main class="wrap"><article class="card prose" style="display:grid;gap:12px"><div class="row">' + draftChip(l) + lvChips(l.levels) + '</div><h2 class="ttl" style="font-size:20px">' + esc(l.title) + '</h2>' +
       l.body.map(p => '<p>' + esc(p) + '</p>').join('') +
       (l.sources.length ? '<h3 class="k">Sources</h3><ul class="src">' + l.sources.map(s => '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a> <span class="lvchip">' + esc(s[2]) + '</span></li>').join('') + '</ul>' : '<p class="note">No single source: tagged Inferred.</p>') +
+      ((l.links || []).length ? '<h3 class="k">Read next in another app</h3><ul class="src">' + l.links.map(x => '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a> <span class="lvchip">' + esc(x.app) + '</span> <span class="note">' + esc(x.note) + '</span></li>').join('') + '</ul>' : '') +
       '</article>' +
       checks.map(c => { const pick = PICKS[c.id], done = pick !== undefined;
         return '<section class="card" style="display:grid;gap:10px" id="check-' + esc(c.id.toLowerCase()) + '"><div class="row"><span class="qid">' + esc(c.id) + '</span>' + lvChips(c.levels) + '</div><p class="stem">' + esc(c.stem) + '</p><div class="opts">' +
