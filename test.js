@@ -561,6 +561,10 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
       ok(await page.locator('#' + ln + '-board .cchip.draft').count() === 6 && await page.locator('#' + ln + '-people-change .cchip.draft').count() === 6 && await page.locator('#' + ln + '-vendors .cchip.draft').count() === 6, ln + ' lane: new module lessons carry Draft labels');
     }
     ok(await (async () => { await page.goto(URL + '#lane-ai-leadership'); await page.waitForSelector('.secrow'); return page.locator('#ai-leadership-packets a[href="#packet-br-17"]').count(); })() === 1, 'AI lane lists BR-17');
+    for (const [lid, bid] of [['pc-3', 'chm1-1'], ['pc-4', 'chm1-1'], ['pc-5', 'chm1-5'], ['pc-6', 'chm1-2']]) {
+      await page.goto(URL + '#lesson-' + lid); await page.waitForSelector('[data-act="check-pick"]');
+      ok(await page.locator('a[href="https://claude.ai/artifact/NcnNXDQ9Q86Lppapc1VSUW#lesson-' + bid + '"]').count() === 1, lid + ' links Bench Strength ' + bid);
+    }
     for (const [mid, pre] of [['board', 'bd'], ['people-change', 'pc'], ['vendors', 'bv']]) {
       const m = BANK.modules.find(x => x.id === mid);
       ok(m && m.lessons.length === 6 && m.checks.length === 12 && m.lessons.concat(m.checks).every(x => x.status === 'Draft' && x.levels.length), mid + ': 6 lessons, 12 Draft checks with levels');

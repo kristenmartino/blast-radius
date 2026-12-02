@@ -16,6 +16,11 @@ const SRC = {
   warn: ['US Department of Labor, Worker Adjustment and Retraining Notification (WARN) Act', 'https://www.dol.gov/agencies/eta/layoffs/warn', 'Read']
 };
 const ALL = ['director', 'vp', 'c-level'];
+// Links out (Dec 1): Bench Strength owns the shared people and change module (claude/c-suite-series-plan.md). Route form
+// #lesson-<id> and lesson ids chm1-1..5 Read in /home/claude/bench-strength (content/chm1.js, published-ids.json, origin/main
+// 76c1ee9). The pairing follows Bench Strength's own links back (chm1-1 to pc-3 and pc-4, chm1-2 to pc-6, chm1-5 to pc-5).
+const BS = 'https://claude.ai/artifact/NcnNXDQ9Q86Lppapc1VSUW';
+const BSL = (id, title, note) => ({ title, url: BS + '#lesson-' + id, app: 'Bench Strength', note });
 const lessons = [
   { id: 'pc-1', title: 'Org design for technology functions', levels: ALL,
     body: [
@@ -37,28 +42,32 @@ const lessons = [
       'In practice, most failed rollouts skip Awareness and Desire: training (Knowledge) starts before people know why the change is happening or want it. Training cannot fix a Desire gap; the sponsor and the person’s own manager can. (Inferred.)',
       'Diagnose before acting. Ask a sample of affected people a question per element; where answers first drop off is where to spend effort. (Inferred.)'
     ],
-    sources: [SRC.adkar] },
+    sources: [SRC.adkar],
+    links: [BSL('chm1-1', 'ADKAR and the ACMP Standard in brief: the people leader’s use', 'chm1-1; the people leader’s view of ADKAR')] },
   { id: 'pc-4', title: 'The ACMP Standard for change management', levels: ['director', 'vp'],
     body: [
       'The ACMP Standard for Change Management (2nd Edition) organizes the work into five process groups: Evaluate Change Impact and Organizational Readiness; Formulate the Change Management Strategy; Develop the Change Management Plan; Execute the Change Management Plan; and Close the Change Management Effort, handing over to ongoing sustaining work (Read, ACMP study aid).',
       'ADKAR describes how a person moves through a change; the ACMP process groups describe how an organization runs the change effort. They fit together: the impact and readiness assessment tells you which groups face the biggest ADKAR gaps, and the plan aims activity at them. (Inferred.)',
       'At the executive level, own three things: an active, visible sponsor; a readiness and impact assessment done before the plan is written; and a defined close, with the measures that show adoption has held and who owns them afterwards. (Inferred.)'
     ],
-    sources: [SRC.acmp, SRC.adkar] },
+    sources: [SRC.acmp, SRC.adkar],
+    links: [BSL('chm1-1', 'ADKAR and the ACMP Standard in brief: the people leader’s use', 'chm1-1; the people leader’s view of the Standard')] },
   { id: 'pc-5', title: 'Literacy and adoption programs', levels: ALL,
     body: [
       t('Licences issued is not adoption. Example (invented): a company of {{pc.staff}} issues {{pc.issued}} assistant licences and {{pc.active}} people use the tool weekly: {{pc.activeIssuedPct}}% of licences and {{pc.activeStaffPct}}% of staff. The {{pc.idle}} idle licences at {{$pc.price}} a month cost {{$pc.idleYear}} a year. (Inferred.)'),
       'Self-reported time saved can be wrong in either direction. METR’s 2025 study found experienced developers believed AI tools made them faster when measured completion times were slower (Read, METR). Measure on a sample against a baseline before reporting value. Lesson as-5 covers claimed against measured value. (Inferred.)',
       'Build literacy by role, not one course for everyone: what the tool is good and bad at, what data may and may not go into it, and how to check its output. Pair it with champions in each team and a library of worked uses. Packet BR-10 and simulation BRN-3 practise this. (Inferred.)'
     ],
-    sources: [SRC.metr] },
+    sources: [SRC.metr],
+    links: [BSL('chm1-5', 'Measuring adoption', 'chm1-5; adoption measures for any change')] },
   { id: 'pc-6', title: 'Communicating job impact', levels: ['vp', 'c-level'],
     body: [
       'When a change affects jobs, say so early and plainly: which roles change, what happens to the people in them (new duties, retraining, redeployment or exit), what support they get and when they will know. Rumour fills every gap you leave, and it is always worse than the facts. (Inferred.)',
       'Bring HR and counsel in before anything is announced. In the US, the WARN Act requires advance notice of qualified plant closings and mass layoffs (Read, US Department of Labor WARN page); other countries have their own consultation rules. The thresholds and timing are counsel’s call. (Inferred.)',
       'Do not promise that no jobs will change if you cannot keep it. Commit to what you can: honest information on a known date, a fair process, and real help for people whose roles end. Role-play BRL-6 practises this conversation. (Inferred.)'
     ],
-    sources: [SRC.warn] }
+    sources: [SRC.warn],
+    links: [BSL('chm1-2', 'Sponsorship and change networks', 'chm1-2; sponsors and people managers carry the message')] }
 ];
 const checks = [
   { id: 'PC-01', lesson: 'pc-1', levels: ALL,
